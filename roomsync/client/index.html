@@ -6,7 +6,8 @@
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{background:#000;color:#fff;font-family:Inter,system-ui,sans-serif;overflow-x:hidden}a{color:#fff;text-decoration:none}
 .hero{position:relative;aspect-ratio:2016/1264;max-height:100vh;width:100%;overflow:hidden;background:#000;margin:auto}
 .hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.patch{position:absolute;background:#000;z-index:2}.p-top{top:0;left:23%;right:0;height:11%}.p-para{top:35%;left:24%;width:36%;height:33%}.p-bottom{bottom:0;left:0;right:0;height:4.5%}
+#globe3d{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.patch{position:absolute;background:#000;z-index:2}.p-top{top:0;left:23%;right:0;height:11%}.p-para{top:35%;left:24%;width:36%;height:37%}.p-bottom{bottom:0;left:0;right:0;height:4.5%}
 .topbar{position:absolute;z-index:5;top:0;left:25%;right:4%;display:flex;justify-content:space-between;padding-top:22px}
 .logo{font-weight:700;font-size:17px;letter-spacing:-.02em}nav{display:flex;gap:34px;font-size:16px}nav a{text-decoration:underline;text-underline-offset:4px}
 .subnav{position:absolute;z-index:5;top:64px;left:25%;display:flex;gap:26px;font-size:16px;font-weight:300}.subnav a:nth-child(n+2){text-decoration:underline;text-underline-offset:4px}
@@ -14,6 +15,7 @@
 .menuBtn{position:absolute;z-index:6;left:0;top:36%;width:17%;height:42%;background:transparent;border:0;cursor:pointer}
 .cta{position:absolute;z-index:6;right:13%;top:52%;width:150px;height:150px;background:transparent;border:0;cursor:pointer}
 .cta span{color:#fff;text-shadow:0 1px 8px #000;position:absolute;left:50%;top:112%;transform:translateX(-50%);white-space:nowrap;font-size:12px;letter-spacing:.35em;font-weight:600}
+.cta::before{content:"";position:absolute;left:50%;top:46%;transform:translate(-38%,-50%);border-style:solid;border-width:52px 0 52px 86px;border-color:transparent transparent transparent rgba(255,255,255,.92);filter:drop-shadow(0 2px 14px rgba(0,0,0,.45))}
 .score{position:absolute;z-index:5;left:25%;bottom:9%;font-size:14px;font-weight:300}.score b{font-size:22px}
 .footstrip{position:absolute;z-index:5;bottom:0;left:0;right:0;height:4.5%;display:flex;align-items:center;gap:9%;padding:0 1%;font-size:15px;border-top:1px solid rgba(255,255,255,.14);background:#000}
 .menuOverlay{position:fixed;inset:0;background:#000;z-index:50;display:none;padding:8vh 8vw}.menuOverlay.open{display:block}
@@ -32,11 +34,12 @@ h2{font-size:clamp(40px,6vw,84px);letter-spacing:-.04em;line-height:1.02}h2 .thi
 .btn.ghost{background:transparent;color:#fff}
 .room{border:1px solid rgba(255,255,255,.18)}.room img{width:100%;height:220px;object-fit:cover;display:block}.room div{padding:20px}.room p{margin-top:8px;color:#ccc;font-weight:300;line-height:1.55}
 footer{padding:50px 8vw;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-weight:300;color:#bbb;font-size:14px}
-@media(max-width:760px){.hero{height:auto;min-height:0;aspect-ratio:2016/1264}.topbar{left:6%;right:6%;padding-top:12px}.logo{font-size:12px}nav{display:none}.subnav,.para,.score{display:none}.footstrip{font-size:10px}.cta{width:70px;height:70px}.cta span{font-size:8px}.photos,.rooms{grid-template-columns:1fr}section{padding:70px 6vw}}
+@media(max-width:760px){.hero{height:auto;min-height:0;aspect-ratio:2016/1264}.topbar{left:6%;right:6%;padding-top:12px}.logo{font-size:12px}nav{display:none}.subnav,.para,.score{display:none}.footstrip{font-size:10px}.cta{width:70px;height:70px}.cta span{font-size:8px}.cta::before{border-width:24px 0 24px 40px}.photos,.rooms{grid-template-columns:1fr}section{padding:70px 6vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="hero" id="top">
 <img class="bg" src="assets/hero.webp" alt="RoomSync black and white typography with colourful liquid blobs">
+<canvas id="globe3d" aria-hidden="true"></canvas>
 <div class="patch p-top"></div><div class="patch p-para"></div><div class="patch p-bottom"></div>
 <div class="topbar"><a class="logo" href="#top">RoomSync Living Spaces</a><nav><a href="matches.html">Discover</a><a href="#how">How It Works</a><a href="rooms.html">Explore Rooms</a><a href="rooms.html#map">Live Map</a></nav></div>
 <div class="subnav"><a href="matches.html">matching</a><a href="rooms.html">rooms</a><a href="rooms.html#map">nearby</a></div>
@@ -71,6 +74,7 @@ footer{padding:50px 8vw;border-top:1px solid rgba(255,255,255,.14);display:flex;
 <section><h2>Your next chapter starts<br><span class="thin">with the right roommate.</span></h2><a class="btn" href="matches.html">Find My Match</a></section>
 <footer><span>RoomSync — Find Your People. Not Just A Place.</span><span>Protocol 03 · CV-P03-022 · Team APEX KERNEL</span><span>Fictional demo data only.</span></footer>
 <script src="assets/vendor/gsap.min.js"></script><script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/three.min.js"></script><script src="assets/globe.js"></script>
 <script>
 const cats=[["Sleep",92],["Cleanliness",100],["Noise",100],["Food",100],["Privacy",100],["Guests",25],["Budget",100]];
 document.getElementById('bars').innerHTML=cats.map(c=>`<div class="bar"><label><span>${c[0]}</span><span>${c[1]}%</span></label><div class="track"><div class="fill" data-w="${c[1]}"></div></div></div>`).join('');
