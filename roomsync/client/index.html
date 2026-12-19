@@ -22,33 +22,35 @@ img{display:block;max-width:100%}
 .hero{position:relative;min-height:100svh;overflow:hidden;background:#000;
 background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
 background-size:12.5% 25%}
-#globe3d{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.topbar{position:absolute;z-index:8;top:0;left:12%;right:4%;display:flex;justify-content:space-between;align-items:center;padding-top:24px}
+#globe3d{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.topbar{position:absolute;z-index:8;top:0;left:25%;right:4%;display:flex;justify-content:space-between;align-items:center;padding-top:24px}
 .logo{font-weight:800;font-size:17px;letter-spacing:-.02em}.logo sup{font-size:9px}
 nav{display:flex;gap:34px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 nav a{position:relative;padding:4px 0}nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:#fff;transition:width .3s}
 nav a:hover::after{width:100%}
-.menuBtn{position:absolute;z-index:8;left:0;top:6%;width:12%;height:30%;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.menuBtn span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(44px,5.4vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff;transition:opacity .25s}
+.menuBtn{position:absolute;z-index:8;left:3.5%;top:33%;width:11%;height:36%;background:transparent;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.menuBtn span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(52px,6.2vw,104px);font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff;transition:opacity .25s}
 .menuBtn:hover span{opacity:.65}
-.kicker{position:absolute;z-index:6;left:12.2%;top:13.5%;font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#e8e8e8}
-.mega{position:absolute;z-index:6;left:11.5%;top:16%;font-size:clamp(72px,13.5vw,218px);font-weight:900;letter-spacing:-.055em;line-height:.92;white-space:nowrap;pointer-events:none}
-.mega .out{color:transparent;-webkit-text-stroke:2.5px #fff}
-.living{position:absolute;z-index:7;top:25%;right:7%;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(46px,5.8vw,96px);line-height:1;color:#fff;pointer-events:none}
-.living::after{content:"";display:block;height:1px;margin-top:12px;background:linear-gradient(to right,rgba(255,255,255,.9),transparent)}
-.para{position:absolute;z-index:6;left:12.2%;top:47%;width:min(430px,36vw);font-size:clamp(16px,1.5vw,21px);line-height:1.55;font-weight:400}
+.kicker{position:absolute;z-index:6;left:25%;top:6.5%;font-size:15px;font-weight:400;letter-spacing:.02em;text-transform:none;color:#e8e8e8}
+.mega{position:absolute;z-index:6;left:24.6%;top:11.5%;font-size:clamp(72px,11.2vw,190px);font-weight:800;letter-spacing:-.055em;line-height:.92;white-space:nowrap;pointer-events:none}
+.mega .out{color:#fff}
+.living{position:absolute;z-index:7;top:26.5%;right:19%;font-weight:200;font-size:clamp(40px,4.6vw,76px);letter-spacing:-.02em;line-height:1;color:#fff;pointer-events:none}
+.living::after{display:none}
+.para{position:absolute;z-index:6;left:25%;top:37.5%;width:min(560px,34vw);font-size:clamp(16px,1.35vw,22px);line-height:1.55;font-weight:400}
 .para em{font-family:"Instrument Serif",serif;font-size:1.15em}
-.ctaRow{position:absolute;z-index:8;left:12.2%;top:65%;display:flex;gap:14px;flex-wrap:wrap}
+.ctaRow{position:absolute;z-index:8;left:25%;top:69%;display:flex;gap:14px;flex-wrap:wrap}
 .cta{padding:18px 38px;background:#fff;border:1px solid #fff;border-radius:999px;cursor:pointer;color:#000;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:.2em;transition:transform .3s,background .3s,color .3s}
 .cta:hover{background:#000;color:#fff}
 .cta.ghost{background:transparent;color:#fff}.cta.ghost:hover{background:#fff;color:#000}
-.score{position:absolute;z-index:6;left:12.2%;bottom:9.5%;font-size:14px;display:flex;align-items:baseline;gap:12px}
+.score{position:absolute;z-index:6;left:25%;bottom:8.5%;font-size:14px;display:flex;align-items:baseline;gap:12px}
 .score b{font-size:44px;font-weight:900;letter-spacing:-.04em}
-.heroPhoto{position:absolute;z-index:5;left:40%;bottom:7%;width:min(300px,24vw);transform:rotate(-3deg);border:1px solid rgba(255,255,255,.25);background:#000}
-.heroPhoto img{width:100%;height:190px;object-fit:cover}
-.heroPhoto figcaption{padding:10px 14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between}
+.heroPhoto{position:absolute;z-index:5;right:0;bottom:48px;width:37%;height:54%;margin:0;border-left:1px solid rgba(255,255,255,.25);background:#111;overflow:hidden}
+.heroPhoto img{width:100%;height:100%;object-fit:cover;filter:saturate(.92);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.heroPhoto:hover img{transform:scale(1.05)}
+.heroPhoto figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between}
 .scrollHint{position:absolute;z-index:6;right:4%;bottom:9.5%;font-size:11px;letter-spacing:.3em;text-transform:uppercase;writing-mode:vertical-rl;color:#ddd}
 .footstrip{position:absolute;z-index:6;bottom:0;left:0;right:0;height:48px;display:flex;align-items:center;gap:8%;padding:0 2%;font-size:13px;letter-spacing:.08em;border-top:1px solid rgba(255,255,255,.16);background:#000}
+.hero::before{content:"";position:absolute;z-index:2;left:-9%;top:4%;width:26vw;height:26vw;border-radius:48% 52% 55% 45%/52% 46% 54% 48%;background:radial-gradient(circle at 32% 28%,#7db4ff,#1450e6 42%,#041a63 72%,#000 100%);opacity:.95}
+.hero::after{content:"";position:absolute;z-index:2;left:41%;bottom:9%;width:9vw;height:9vw;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffe2ae,#d99a4e 48%,#7a3c12 78%,#000 100%)}
 /* menu overlay */
 .menuOverlay{position:fixed;inset:0;background:#000;z-index:100;display:none;padding:10vh 10vw}
 .menuOverlay.open{display:block}
@@ -128,17 +130,17 @@ section{padding:80px 6vw}.steps,.rooms,.matchGrid{grid-template-columns:1fr}
 
 <header class="hero" id="top">
 <canvas id="globe3d" aria-hidden="true"></canvas>
-<div class="topbar"><a class="logo" href="#top">RoomSync<sup>®</sup></a>
+<div class="topbar"><a class="logo" href="#top">Lifestyle-Based Roommate Matching</a>
 <nav><a href="matches.html">Discover</a><a href="#how">How It Works</a><a href="rooms.html">Explore Rooms</a><a href="rooms.html#map">Live Map</a><a href="login.html">Login</a></nav></div>
 <button class="menuBtn" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(true)"><span>Menu</span></button>
-<p class="kicker">Lifestyle-Based Roommate Matching</p>
+<p class="kicker">profile&nbsp;&nbsp;·&nbsp;&nbsp;preferences&nbsp;&nbsp;·&nbsp;&nbsp;matches</p>
 <h1 class="mega">Room<span class="out">Sync</span></h1>
 <div class="living" aria-hidden="true">Living</div>
 <p class="para">Find your people, <em>not just a place.</em> We match roommates by sleep, cleanliness, noise, food, guests, privacy and budget — so home feels right before you move in.</p>
 <div class="ctaRow">
 <button class="cta magnetic" aria-label="Find my match" onclick="document.getElementById('matching').scrollIntoView({behavior:'smooth'})">FIND MY MATCH</button>
 <a class="cta ghost magnetic" href="rooms.html">EXPLORE ROOMS</a></div>
-<figure class="heroPhoto"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&q=80" alt="Warm shared living room" onerror="this.parentElement.style.display='none'">
+<figure class="heroPhoto"><img src="assets/room.jpg" alt="Warm shared living room" onerror="this.parentElement.style.display='none'">
 <figcaption><span>Shared living</span><span>91% match</span></figcaption></figure>
 <div class="score"><b id="scoreNum">0%</b><span>fictional demo<br>compatibility</span></div>
 <div class="scrollHint">Scroll to explore</div>
