@@ -4,6 +4,7 @@
 :root{--black:#050505;--panel:#0d0d0d;--panel2:#141414;--white:#fff;--muted:#dedede;--faint:#c4c4c4;
 --line:rgba(255,255,255,.14);--blue:#2f6bff;--copper:#c96a2e;--champagne:#e8c07d;--radius:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
+#map,#live-map{scroll-margin-top:84px}
 body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--black);color:var(--white);line-height:1.6;font-weight:400;overflow-x:hidden}
 body::before,body::after{content:"";position:fixed;border-radius:50%;z-index:0;pointer-events:none;opacity:.55}
 body::before{width:520px;height:520px;left:-260px;top:-180px;background:radial-gradient(circle at 35% 30%,#7db4ff,#1c3fae 45%,#071a5e 75%,transparent 76%);animation:blob 14s ease-in-out infinite alternate}

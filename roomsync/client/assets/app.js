@@ -68,8 +68,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  navlinks.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
  document.addEventListener('click',e=>{if(navlinks.classList.contains('open')&&!e.target.closest('.nav'))closeMenu();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
- if(location.hash){const t=document.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),50);}
  if(R[page])R[page]();
+ // Anchor scroll AFTER dynamic content renders (e.g. rooms.html#map / #live-map),
+ // otherwise the target moves down once cards are inserted. Retry on load for font shifts.
+ if(location.hash){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(t){const go=()=>{let y=0,el=t;while(el){y+=el.offsetTop;el=el.offsetParent;}
+    scrollTo({top:y-84,behavior:'instant'});};requestAnimationFrame(go);
+   addEventListener('load',()=>setTimeout(go,60));}}
 });
 function renderHome(){const top=ranked().slice(0,3);
  document.getElementById('featured').innerHTML=top.map(matchCard).join('');

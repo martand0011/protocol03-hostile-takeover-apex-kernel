@@ -21,7 +21,11 @@
 
   // Lenis smooth scrolling, synced with ScrollTrigger
   let lenis=null;
-  if(window.Lenis){
+  // Hash landings (rooms.html#map / #live-map): skip Lenis for this load —
+  // it initialises at scroll 0 and drags the page back from the anchor.
+  // Native instant anchor + scroll-margin-top lands precisely instead.
+  const hashTarget=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(window.Lenis&&!hashTarget){
     lenis=new Lenis({duration:1.15,smoothWheel:true,touchMultiplier:1.4});
     if(window.gsap&&window.ScrollTrigger){
       lenis.on('scroll',ScrollTrigger.update);
