@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoomSync — Live Better Together | Protocol-03 CV-P03-022</title>
+<style>
+:root{--green:#123524;--green2:#1d5c3f;--cream:#fff8ec;--gold:#d9a441;--ink:#17211b;--muted:#66736a;--card:#fff;--line:#e7ddc9}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+header{position:sticky;top:0;background:rgba(18,53,36,.97);color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;z-index:5;flex-wrap:wrap;gap:10px}
+.logo{font-size:26px;font-weight:900}.logo span{color:var(--gold)}nav button{background:none;border:0;color:#fff;font-weight:700;cursor:pointer;padding:8px}nav button:hover{color:var(--gold)}
+.hero{padding:64px 5%;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff}
+.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.05;max-width:850px;margin:10px 0}.hero p{max-width:700px;font-size:18px;opacity:.92}
+.btn{background:var(--gold);border:0;padding:13px 20px;border-radius:999px;font-weight:900;cursor:pointer}.btn2{background:#fff;color:var(--green)}
+section{padding:42px 5%}h2{font-size:32px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.score{font-size:44px;font-weight:900;color:var(--green2)}.tag{display:inline-block;background:#eaf3ec;color:var(--green2);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;margin:2px}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+input,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;margin:5px 0 12px}label{font-weight:700;font-size:14px}
+.small{color:var(--muted);font-size:14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hidden{display:none}
+footer{background:var(--green);color:#fff;padding:30px 5%}@media(max-width:560px){.hero{padding:40px 5%}nav button{padding:5px;font-size:13px}}
+</style></head><body>
+<header><div class="logo">Room<span>Sync</span></div><nav>
+<button onclick="go('home')">Home</button><button onclick="go('dashboard')">Dashboard</button><button onclick="go('matches')">Matches</button>
+<button onclick="go('rooms')">Rooms</button><button onclick="go('simulator')">What-If</button><button onclick="go('connect')">Connect</button><button onclick="go('auth')">Login</button></nav></header>
+
+<div id="home"><div class="hero"><div class="tag">Protocol-03 · CV-P03-022 · Team APEX KERNEL</div>
+<h1>Your Next Roommate Should Match Your Lifestyle.</h1><p>RoomSync matches by sleep, cleanliness, noise, guests, privacy, food and budget — not just rent and location. Live Better Together.</p>
+<div class="row"><button class="btn" onclick="go('matches')">Find My Roommate</button><button class="btn btn2" onclick="go('rooms')">Explore Rooms</button></div>
+<p class="small" style="color:#fff">Demo top match: <b id="heroScore">91%</b> · 7 factors · explainable, no black box</p></div>
+<section><h2>How RoomSync Works</h2><div class="grid">
+<div class="card"><h3>1. Profile</h3><p>Create your profile and city, role, budget.</p></div>
+<div class="card"><h3>2. Lifestyle</h3><p>Answer sleep, cleaning, noise, guests, privacy, food.</p></div>
+<div class="card"><h3>3. Match</h3><p>Rules-based weighted score ranks compatible people.</p></div>
+<div class="card"><h3>4. Connect</h3><p>See friction early, discuss, then connect safely.</p></div></div></section>
+<section><h2>Featured roommates & rooms</h2><div id="featured" class="grid"></div>
+<h2>FAQ</h2><div class="card"><p><b>Is score ML?</b> No — transparent rules with visible weights.</p><p><b>Real data?</b> No — fictional demo profiles and rooms only.</p>
+<p><b>Safety?</b> Scores are decision support, not guarantees. Meet in public places.</p></div></section></div>
+
+<section id="dashboard" class="hidden"><h2>Dashboard</h2><div class="grid" id="dash"></div>
+<h2>Your profile & lifestyle questionnaire</h2><div class="card"><div class="grid">
+<div><label>Name</label><input id="name" value="Aarav (Demo You)"><label>City</label><input id="city" value="Bhopal">
+<label>Role</label><select id="role"><option>Student</option><option>Young Professional</option><option>Freelancer</option><option>Night Shift Worker</option></select></div>
+<div><label>Wake hour (6 = 6 AM)</label><input id="wakeHour" type="number" step="0.5" value="6">
+<label>Cleanliness 1-5</label><input id="cleanliness" type="range" min="1" max="5" value="5">
+<label>Noise 1 quiet - 5 loud</label><input id="noise" type="range" min="1" max="5" value="1"></div>
+<div><label>Guests 1 rare - 5 often</label><input id="guests" type="range" min="1" max="5" value="1">
+<label>Privacy 1-5</label><input id="privacy" type="range" min="1" max="5" value="3">
+<label>Food</label><select id="food"><option>vegetarian</option><option>non-vegetarian</option><option>vegan</option><option>eggetarian</option><option>any</option></select>
+<label>Budget ₹/month</label><input id="budget" type="number" value="12000"></div></div>
+<button class="btn" onclick="savePrefs()">Save & Re-rank Matches</button> <span id="saveMsg" class="small"></span></div></section>
+
+<section id="matches" class="hidden"><h2>Ranked matches</h2>
+<div class="row"><select id="fCity" onchange="renderMatches()"><option value="">All cities</option><option>Bhopal</option><option>Indore</option><option>Pune</option><option>Delhi</option></select>
+<select id="fScore" onchange="renderMatches()"><option value="0">Any score</option><option value="80">80%+</option><option value="60">60%+</option></select></div>
+<div id="matchGrid" class="grid"></div><div id="detail"></div></section>
+
+<section id="rooms" class="hidden"><h2>Explore sample rooms</h2><p class="small">Fictional listings only — not verified availability.</p>
+<select id="rCity" onchange="renderRooms()"><option value="">All cities</option><option>Bhopal</option><option>Indore</option><option>Pune</option><option>Delhi</option></select>
+<div id="roomGrid" class="grid"></div></section>
+
+<section id="simulator" class="hidden"><h2>What-If Simulator</h2><div class="card">
+<p>Change guests preference temporarily. Saved profile is not overwritten.</p>
+<label>Guests 1-5</label><input id="simGuests" type="range" min="1" max="5" value="1" oninput="simulate()">
+<div id="simOut"></div><button class="btn" onclick="document.getElementById('simGuests').value=1;simulate()">Reset</button></div>
+<h2>Shared expense tracker</h2><div class="card"><label>Expense title</label><input id="expTitle" value="Groceries">
+<label>Amount ₹</label><input id="expAmt" type="number" value="1200"><button class="btn" onclick="addExpense()">Add & Split (2 people)</button><div id="expOut"></div></div></section>
+
+<section id="connect" class="hidden"><h2>Connect & demo chat</h2><div class="card"><div id="chatLog"><p class="small">Send interest from a match card, then chat here (demo).</p></div>
+<input id="chatMsg" placeholder="Type a message"><button class="btn" onclick="sendChat()">Send</button></div></section>
+
+<section id="auth" class="hidden"><h2>Demo login / sign up</h2><div class="card">
+<p class="small">Demo only — not production identity verification. Demo: demo@roomsync.app / demo123</p>
+<label>Email</label><input id="email" value="demo@roomsync.app"><label>Password</label><input id="password" type="password" value="demo123">
+<button class="btn" onclick="login()">Login</button> <button class="btn btn2" onclick="register()">Sign Up</button> <span id="authMsg"></span></div></section>
+
+<footer><b>RoomSync — Live Better Together.</b><p>Compatibility scores are decision-support indicators, not guarantees. Meet new people in public places and verify arrangements independently.</p></footer>
+<script>
+// Frontend preview of same rules; backend /api/matches is authoritative when server runs.
+const W={sleep:20,cleanliness:15,noise:15,guests:10,privacy:10,food:10,budget:20};
+const P=(id,name,role,city,wakeHour,cleanliness,noise,guests,privacy,food,budget)=>({id,name,role,city,preferences:{wakeHour,cleanliness,noise,guests,privacy,food,budget}});
+let me=P('demo','Aarav (Demo You)','Student','Bhopal',6,5,1,1,3,'vegetarian',12000);
+let profiles=[me,P('p2','Bhavya','Student','Bhopal',6.5,5,1,4,3,'vegetarian',12000),P('p3','Kabir','Young Professional','Indore',11,2,5,5,2,'non-vegetarian',18000),P('p4','Diya','Student','Bhopal',6.5,5,1,2,4,'vegetarian',11000),P('p5','Eshan','Freelancer','Pune',9,3,3,3,3,'any',15000),P('p6','Farah','Young Professional','Bhopal',6,4,2,2,3,'eggetarian',13000),P('p7','Gaurav','Night Shift Worker','Delhi',15,3,2,1,5,'non-vegetarian',10000),P('p8','Heena','Student','Indore',8,3,4,5,2,'any',9000),P('p9','Ishaan','Student','Bhopal',10,2,4,4,2,'non-vegetarian',7000),P('p10','Jiya','Freelancer','Bhopal',7,5,1,1,5,'vegan',14000)];
+let rooms=[['Sunny 2BHK near campus','Bhopal','Kolar Road',12000],['Quiet PG room','Bhopal','MP Nagar',8000],['Premium flat share','Indore','Vijay Nagar',15000],['Budget shared room','Bhopal','Hoshangabad Road',6000],['Studio for professionals','Pune','Hinjewadi',18000],['Student hostel room','Delhi','Laxmi Nagar',9000],['Green view 3BHK','Bhopal','Arera Colony',14000],['Cozy 1RK','Indore','Palasia',10000]].map((r,i)=>({id:'r'+i,title:r[0],city:r[1],location:r[2],rent:r[3]}));
+let saved=new Set(), token=localStorage.getItem('rs_token')||'';
+const scale=(a,b)=>Math.max(0,100-Math.abs(a-b)/4*100);
+function compat(A,B){const p=A.preferences,q=B.preferences;const food=p.food===q.food?100:(p.food==='any'||q.food==='any'?80:(['vegetarian','vegan','eggetarian'].includes(p.food)&&['vegetarian','vegan','eggetarian'].includes(q.food)?70:0));
+const b={sleep:Math.round(Math.max(0,100-Math.abs(p.wakeHour-q.wakeHour)/6*100)),cleanliness:Math.round(scale(p.cleanliness,q.cleanliness)),noise:Math.round(scale(p.noise,q.noise)),guests:Math.round(scale(p.guests,q.guests)),privacy:Math.round(scale(p.privacy,q.privacy)),food,budget:Math.round(Math.max(0,100-Math.abs(p.budget-q.budget)/10000*100))};
+const overall=Math.round(Object.entries(W).reduce((s,[k,w])=>s+b[k]*w/100,0));
+return{overallScore:overall,breakdown:b,aligned:Object.keys(W).filter(k=>b[k]>=80),friction:Object.keys(W).filter(k=>b[k]<60)}}
+function ranked(){return profiles.filter(p=>p.id!==me.id).map(p=>({profile:p,...compat(me,p)})).sort((a,b)=>b.overallScore-a.overallScore)}
+function go(id){['home','dashboard','matches','rooms','simulator','connect','auth'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0);renderAll()}
+function card(m,i){return `<div class="card"><div class="tag">${i===0?'⭐ Top match':'Match'}</div><h3>${m.profile.name}</h3><p class="small">${m.profile.role} · ${m.profile.city} · ₹${m.profile.preferences.budget}/month</p><div class="score">${m.overallScore}%</div><p>Aligned: ${m.aligned.join(', ')||'—'}<br>Friction: ${m.friction.join(', ')||'none major'}</p><button class="btn" onclick="detail('${m.profile.id}')">View / Conflict Radar</button> <button class="btn btn2" onclick="connectTo('${m.profile.name}')">Connect</button> <button class="btn btn2" onclick="saveP('${m.profile.id}',this)">♥ Save</button></div>`}
+function renderMatches(){let list=ranked().filter(m=>(!fCity.value||m.profile.city===fCity.value)&&m.overallScore>=+fScore.value);matchGrid.innerHTML=list.map(card).join('')||'<p>No matches for filters.</p>'}
+function detail(id){const m=ranked().find(x=>x.profile.id===id);detailEl=m;document.getElementById('detail').innerHTML=`<div class="card"><h3>${m.profile.name} — ${m.overallScore}% compatibility</h3>`+Object.entries(m.breakdown).map(([k,v])=>`<p>${k} (${W[k]}% weight) — ${v}/100</p><div class="bar"><i style="width:${v}%"></i></div>`).join('')+`<h4>Conflict Radar</h4><p>Aligned: ${m.aligned.join(', ')||'—'}</p><p>Discuss first: ${m.friction.join(', ')||'no major friction'}</p><p>Suggested agreement: quiet hours, cleaning rota, guest timings, expense split.</p></div>`;document.getElementById('detail').scrollIntoView()}
+function renderRooms(){roomGrid.innerHTML=rooms.filter(r=>!rCity.value||r.city===rCity.value).map(r=>`<div class="card"><h3>${r.title}</h3><p>${r.location}, ${r.city}</p><div class="score">₹${r.rent}</div><p class="small">Fictional sample listing</p><button class="btn" onclick="alert('Interest noted (demo) for ${r.title}')">Interested</button></div>`).join('')}
+function renderAll(){const top=ranked()[0];heroScore.textContent=top.overallScore+'%';featured.innerHTML=ranked().slice(0,3).map(card).join('');dash.innerHTML=`<div class="card"><h3>Welcome, ${me.name}</h3><p>Profile completion 90%</p><div class="bar"><i style="width:90%"></i></div></div><div class="card"><h3>Top match</h3><div class="score">${top.overallScore}%</div><p>${top.profile.name}, ${top.profile.city}</p></div><div class="card"><h3>Saved</h3><div class="score">${saved.size}</div><p>profiles shortlisted</p></div>`;renderMatches();renderRooms();simulate()}
+function savePrefs(){['wakeHour','cleanliness','noise','guests','privacy','budget'].forEach(k=>me.preferences[k]=+document.getElementById(k).value);me.preferences.food=food.value;me.name=nameEl.value;me.city=city.value;saveMsg.textContent='Saved locally; matches re-ranked.';api('/api/preferences',{method:'PUT',body:JSON.stringify(me.preferences)});renderAll()}
+const nameEl=document.getElementById('name');
+function simulate(){const before=ranked()[0];const temp=JSON.parse(JSON.stringify(me));temp.preferences.guests=+simGuests.value;const after=compat(temp,before.profile);simOut.innerHTML=`<p>Top match ${before.profile.name}: <b>${before.overallScore}% → ${after.overallScore}%</b> if guests=${simGuests.value}. Saved profile unchanged.</p>`}
+function connectTo(n){go('connect');chatLog.innerHTML+=`<p>Interest sent to ${n} (demo, pending).</p>`;api('/api/connections',{method:'POST',body:JSON.stringify({receiverId:n})})}
+function saveP(id,btn){saved.add(id);btn.textContent='♥ Saved';api('/api/saved/'+id,{method:'POST'})}
+function sendChat(){chatLog.innerHTML+=`<p><b>You:</b> ${chatMsg.value}</p><p><b>Match:</b> Hi! Thanks for connecting on RoomSync (demo reply).</p>`;chatMsg.value=''}
+function addExpense(){expOut.innerHTML=`<p>${expTitle.value}: ₹${expAmt.value} split by 2 = <b>₹${expAmt.value/2} each</b></p>`}
+async function api(path,opt={}){try{const r=await fetch(path,{headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},...opt});return await r.json()}catch{return null}}
+async function login(){const d=await api('/api/auth/login',{method:'POST',body:JSON.stringify({email:email.value,password:password.value})});authMsg.textContent=d&&d.token?'Logged in (demo).':'Server offline — demo preview mode, use matches directly.';if(d&&d.token){token=d.token;localStorage.setItem('rs_token',token)}}
+async function register(){const d=await api('/api/auth/register',{method:'POST',body:JSON.stringify({name:'Demo User',email:email.value,password:password.value})});authMsg.textContent=d&&d.token?'Registered (demo).':'Server offline or email exists.'}
+renderAll();
+</script></body></html>
