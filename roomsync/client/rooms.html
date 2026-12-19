@@ -6,10 +6,12 @@
 <div class="filters"><div class="field"><label>City</label><select id="r-city"><option value="">All cities</option><option>Bhopal</option><option>Indore</option><option>Pune</option><option>Delhi</option></select></div>
 <div class="field"><label>Max rent</label><select id="r-max"><option value="999999">Any</option><option value="10000">₹10,000</option><option value="13000">₹13,000</option><option value="16000">₹16,000</option></select></div></div>
 <div class="grid" id="room-list"></div>
-<h2 id="map" style="margin-top:56px">Live Map — Nearby Rooms</h2>
+<div id="live-map" style="margin-top:56px">
+<h2 id="map" style="margin-top:0">Live Map — Nearby Rooms</h2>
 <p class="sub">Sample rooms and stay options around Bhopal. Fictional demo locations only.</p>
 <div class="card" style="padding:0;overflow:hidden"><iframe id="rooms-map" title="Map of sample rooms near Bhopal" loading="lazy" style="width:100%;height:460px;border:0;display:block" src="https://www.google.com/maps?q=Bhopal&z=13&output=embed"></iframe></div>
 <p><button class="btn gold" onclick="if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{document.getElementById('rooms-map').src='https://www.google.com/maps?q='+p.coords.latitude+','+p.coords.longitude+'&z=14&output=embed'},()=>toast('Location unavailable — showing Bhopal'))">Use My Location</button></p>
+</div>
 </div></section><div id="foot"></div>
 <script src="assets/app.js"></script>
 <script src="assets/vendor/gsap.min.js"></script>
