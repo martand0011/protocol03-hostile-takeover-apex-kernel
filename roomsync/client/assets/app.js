@@ -140,7 +140,7 @@ function renderAgreement(){
   const budget=Math.round((A.budget+B.budget)/2);
   document.getElementById('agreement-doc').innerHTML=`
   <article class="card agreement-doc">
-    <div class="eyebrow" style="color:#c9a227">RoomSync suggested agreement</div>
+    <div class="eyebrow" style="color:#D94F26">RoomSync suggested agreement</div>
     <h2 style="margin:8px 0">${a.name} 🤝 ${p.name}</h2>
     <p><span class="pill">Compatibility ${m.overallScore}%</span>
     ${m.alignedHabits.map(x=>`<span class="pill">✓ ${x}</span>`).join('')}
