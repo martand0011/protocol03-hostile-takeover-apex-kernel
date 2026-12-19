@@ -102,7 +102,7 @@
     <div class="logo">Room<span>Match</span></div>
     <nav aria-label="Main">
       <a href="#profile">Profile</a><a href="#matches">Matches</a>
-      <a href="#connect">Connect</a><a href="#rooms">Rooms</a><a href="#split">Split</a>
+      <a href="#connect">Connect</a><a href="#rooms">Rooms <span id="shortlistBadge" aria-label="shortlisted rooms"></span></a><a href="#rules">House rules</a><a href="#split">Split</a>
     </nav>
   </div>
 </header>
@@ -256,6 +256,22 @@
     </div>
     <div class="cards" id="roomCards"></div>
     <p id="shortlistInfo" style="margin-top:14px"></p>
+  </section>
+
+  <!-- ============ HOUSE RULES ============ -->
+  <section id="rules">
+    <h2>House rules</h2>
+    <p class="sub">Agree the basics before moving in. Tick what you both accept —
+       your shared rules summary updates instantly.</p>
+    <div class="grid" id="ruleList">
+      <label><input type="checkbox" class="rule" value="Quiet hours after 10:30 PM" checked style="width:auto"> Quiet hours after 10:30 PM</label>
+      <label><input type="checkbox" class="rule" value="Cleaning rota: alternate days" checked style="width:auto"> Cleaning rota: alternate days</label>
+      <label><input type="checkbox" class="rule" value="Guests: inform one day before" checked style="width:auto"> Guests: inform one day before</label>
+      <label><input type="checkbox" class="rule" value="Kitchen: clean after cooking" style="width:auto"> Kitchen: clean after cooking</label>
+      <label><input type="checkbox" class="rule" value="Bills split equally by the 5th" checked style="width:auto"> Bills split equally by the 5th</label>
+      <label><input type="checkbox" class="rule" value="No smoking inside the flat" style="width:auto"> No smoking inside the flat</label>
+    </div>
+    <p id="rulesSummary" class="verdict-line" aria-live="polite" style="margin-top:16px"></p>
   </section>
 
   <!-- ============ EXPENSE SPLIT ============ -->
@@ -507,6 +523,7 @@ function renderRooms(){
   $("shortlistInfo").innerHTML = shortlist.size
     ? `<span class="saved">♥ ${shortlist.size} room(s) shortlisted</span> — saved in this browser.`
     : "No rooms shortlisted yet.";
+  $("shortlistBadge").textContent = shortlist.size ? `♥ ${shortlist.size}` : "";
 }
 
 /* ---------- expense splitter ---------- */
@@ -517,6 +534,15 @@ function renderSplit(){
   $("splitResult").textContent =
     `₹${total.toLocaleString("en-IN")} ÷ ${people} = ₹${each.toLocaleString("en-IN",{maximumFractionDigits:2})} per person`;
 }
+
+/* ---------- house rules summary ---------- */
+function renderRules(){
+  const picked = [...document.querySelectorAll(".rule:checked")].map(r => r.value);
+  $("rulesSummary").textContent = picked.length
+    ? `✅ Agreed (${picked.length}): ${picked.join(" · ")}`
+    : "No rules agreed yet — tick at least quiet hours and cleaning.";
+}
+document.querySelectorAll(".rule").forEach(r => r.addEventListener("change", renderRules));
 
 /* ---------- wiring ---------- */
 $("weightChips").innerHTML = Object.keys(WEIGHTS)
@@ -550,7 +576,7 @@ $("splitTotal").addEventListener("input", renderSplit);
 $("splitPeople").addEventListener("input", renderSplit);
 
 /* first paint: demo Profile A vs everyone (Profile B should top, ~91%) */
-renderMatches(); renderRooms(); renderSplit();
+renderMatches(); renderRooms(); renderSplit(); renderRules();
 </script>
 </body>
 </html>

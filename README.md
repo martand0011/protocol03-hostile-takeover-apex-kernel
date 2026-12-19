@@ -18,7 +18,9 @@ RoomMatch matches roommates by **lifestyle**, not just budget. Workflow:
 4. **Why this score?** — per-factor breakdown showing aligned habits ✓ and possible friction ⚠.
 5. **Connect** — send interest and try the in-browser chat demo.
 6. **Explore Rooms** — sample room cards, filter by city/budget, shortlist (saved in browser).
-7. **Expense splitter** — split rent/groceries equally.
+7. **House rules** — tick agreed rules (quiet hours, cleaning rota, guests, bills);
+   the shared summary updates instantly. Shortlist count is visible in the nav (♥).
+8. **Expense splitter** — split rent/groceries equally.
 
 ## How scoring works (no black box)
 
