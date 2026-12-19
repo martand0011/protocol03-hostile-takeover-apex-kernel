@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoomMatch — Lifestyle-Based Roommate Matching | Protocol-03</title>
+<meta name="description" content="Find a roommate who fits your lifestyle. Explainable, rules-based compatibility scoring. Protocol-03 Round 2, Team APEX KERNEL.">
+<style>
+  :root{
+    --green:#0b2e25; --green2:#114433; --cream:#f7f0dc; --paper:#fffaf0;
+    --gold:#c9a227; --gold2:#e6c65c; --ink:#17231f; --muted:#5b6b64;
+    --line:#e2d9bd; --good:#1d7a4f; --warn:#b3261e; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+  a{color:var(--green2)}
+  header{background:var(--green);color:var(--cream);padding:14px 20px;position:sticky;top:0;z-index:20}
+  .nav{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .logo{font-size:1.35rem;font-weight:800;letter-spacing:.3px}
+  .logo span{color:var(--gold2)}
+  nav a{color:var(--cream);text-decoration:none;margin-left:16px;font-size:.95rem}
+  nav a:hover{color:var(--gold2);text-decoration:underline}
+  main{max-width:1120px;margin:auto;padding:0 18px 60px}
+  .hero{background:linear-gradient(135deg,var(--green),var(--green2));color:var(--cream);border-radius:0 0 24px 24px;padding:42px 28px;margin:0 -18px 26px}
+  .hero h1{margin:0 0 10px;font-size:clamp(1.8rem,4.5vw,2.9rem);line-height:1.15}
+  .hero p{max-width:720px;margin:0 0 18px;color:#efe6c8}
+  .badge{display:inline-block;background:var(--gold);color:#241d00;font-weight:700;border-radius:999px;padding:4px 14px;font-size:.85rem;margin-bottom:14px}
+  .steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600}
+  .step{background:rgba(247,240,220,.14);border:1px solid rgba(247,240,220,.45);border-radius:999px;padding:6px 14px}
+  .arrow{color:var(--gold2)}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:24px}
+  h2{margin:0 0 6px;color:var(--green);font-size:1.45rem}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr} nav a{margin-left:10px}}
+  label{display:block;font-weight:600;font-size:.92rem;margin-bottom:5px}
+  input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid #cbbf97;border-radius:10px;font:inherit;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--gold2);border-color:var(--gold)}
+  .hint{font-size:.82rem;color:var(--muted);margin-top:3px}
+  button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;background:var(--green);color:var(--cream)}
+  button:hover{background:var(--green2)}
+  button.gold{background:var(--gold);color:#241d00}
+  button.gold:hover{background:var(--gold2)}
+  button.ghost{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+  .weights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .weight{background:#efe7cb;border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.88rem;font-weight:600}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px}
+  .card.top{border-color:var(--gold);box-shadow:0 4px 18px rgba(201,162,39,.25)}
+  .who{display:flex;gap:12px;align-items:center}
+  .avatar{width:52px;height:52px;border-radius:50%;background:var(--green);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.15rem;flex:none;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .who h3{margin:0;font-size:1.1rem}
+  .meta{color:var(--muted);font-size:.9rem}
+  .score{font-size:2rem;font-weight:800;color:var(--green)}
+  .score small{font-size:.85rem;color:var(--muted);font-weight:600}
+  .bar{height:10px;background:#eee4c4;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--gold))}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{background:#f1ead2;border-radius:999px;padding:3px 11px;font-size:.82rem}
+  .card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .card button{padding:8px 16px;font-size:.92rem}
+  .detail{background:#fdf6df;border:1.5px dashed var(--gold);border-radius:var(--radius);padding:18px;margin-top:16px}
+  .breakdown{width:100%;border-collapse:collapse;font-size:.93rem}
+  .breakdown td,.breakdown th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+  .mini-bar{height:8px;background:#eee4c4;border-radius:999px;min-width:90px}
+  .mini-bar i{display:block;height:100%;background:var(--green2);border-radius:999px}
+  .aligned{color:var(--good);font-weight:700}
+  .friction{color:var(--warn);font-weight:700}
+  .chat-box{border:1.5px solid var(--line);border-radius:var(--radius);background:#fff;padding:14px;max-height:280px;overflow:auto;margin-bottom:12px}
+  .msg{max-width:80%;padding:9px 14px;border-radius:16px;margin:7px 0}
+  .msg.me{background:var(--green);color:var(--cream);margin-left:auto;border-bottom-right-radius:4px}
+  .msg.them{background:#f1ead2;border-bottom-left-radius:4px}
+  .chat-form{display:flex;gap:8px}
+  .chat-form input{flex:1}
+  .room-price{font-size:1.25rem;font-weight:800;color:var(--green)}
+  .saved{color:var(--warn);font-weight:800}
+  .split-result{font-size:1.3rem;font-weight:800;color:var(--green);margin-top:12px}
+  footer{background:var(--green);color:#efe6c8;text-align:center;padding:26px 18px;font-size:.92rem}
+  .sr-only{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo">Room<span>Match</span></div>
+    <nav aria-label="Main">
+      <a href="#profile">Profile</a><a href="#matches">Matches</a>
+      <a href="#connect">Connect</a><a href="#rooms">Rooms</a><a href="#split">Split</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="badge">Protocol-03 · CV-P03-022 · Team APEX KERNEL</span>
+    <h1>Find a roommate who fits your lifestyle, not just your budget.</h1>
+    <p>Tell us how you sleep, eat, clean and socialise. Our transparent, rules-based
+       scoring ranks sample roommates and shows exactly <strong>why</strong> each score
+       was given — aligned habits and possible friction included.</p>
+    <div class="steps" aria-label="How it works">
+      <span class="step">1 Join</span><span class="arrow">→</span>
+      <span class="step">2 Profile</span><span class="arrow">→</span>
+      <span class="step">3 Preferences</span><span class="arrow">→</span>
+      <span class="step">4 Matches</span><span class="arrow">→</span>
+      <span class="step">5 Connect</span><span class="arrow">→</span>
+      <span class="step">6 Explore Rooms</span>
+    </div>
+  </div>
+
+  <!-- ============ PROFILE + PREFERENCES ============ -->
+  <section id="profile">
+    <h2>Your profile &amp; lifestyle preferences</h2>
+    <p class="sub">Demo data only — nothing is uploaded or saved on a server. The demo
+       profile (Profile A) is pre-filled so you can see matches instantly.</p>
+    <form id="profileForm">
+      <div class="grid">
+        <div>
+          <label for="name">Name or alias</label>
+          <input id="name" value="Aarav (Profile A)" required>
+        </div>
+        <div>
+          <label for="role">I am a</label>
+          <select id="role"><option>Student</option><option>Working professional</option></select>
+        </div>
+        <div>
+          <label for="city">City</label>
+          <input id="city" value="Bhopal" required>
+        </div>
+        <div>
+          <label for="photo">Photo URL (optional)</label>
+          <input id="photo" type="url" placeholder="https://… (leave blank for initials)">
+          <div class="hint">Optional. Blank = initials avatar.</div>
+        </div>
+        <div>
+          <label for="sleep">I usually wake up at</label>
+          <input id="sleep" type="time" value="06:00" required>
+        </div>
+        <div>
+          <label for="food">Food preference</label>
+          <select id="food">
+            <option value="veg">Vegetarian</option>
+            <option value="eggetarian">Eggetarian</option>
+            <option value="nonveg">Non-vegetarian</option>
+            <option value="any">No preference</option>
+          </select>
+        </div>
+        <div>
+          <label for="cleaning">Cleaning habit (1 = relaxed, 5 = cleans daily)</label>
+          <select id="cleaning">
+            <option value="1">1 — Relaxed</option><option value="2">2</option>
+            <option value="3">3 — Weekly</option><option value="4">4</option>
+            <option value="5" selected>5 — Cleans daily</option>
+          </select>
+        </div>
+        <div>
+          <label for="noise">Noise tolerance (1 = need quiet, 5 = love music/parties)</label>
+          <select id="noise">
+            <option value="1" selected>1 — Need quiet</option><option value="2">2</option>
+            <option value="3">3 — Moderate</option><option value="4">4</option>
+            <option value="5">5 — Loud is fine</option>
+          </select>
+        </div>
+        <div>
+          <label for="guests">Guests at home (1 = rarely, 5 = very often)</label>
+          <select id="guests">
+            <option value="1" selected>1 — Rarely</option><option value="2">2</option>
+            <option value="3">3 — Sometimes</option><option value="4">4 — Often</option>
+            <option value="5">5 — Very often</option>
+          </select>
+        </div>
+        <div>
+          <label for="privacy">Privacy need (1 = open/shared, 5 = need my space)</label>
+          <select id="privacy">
+            <option value="1">1 — Very social</option><option value="2">2</option>
+            <option value="3">3</option><option value="4" selected>4 — Value privacy</option>
+            <option value="5">5 — Need my space</option>
+          </select>
+        </div>
+        <div>
+          <label for="budget">Monthly budget (₹)</label>
+          <input id="budget" type="number" min="1000" step="500" value="12000" required>
+        </div>
+      </div>
+      <p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+        <button type="submit" class="gold">Find my matches</button>
+        <button type="button" class="ghost" id="resetDemo">Reset to demo Profile A</button>
+      </p>
+    </form>
+  </section>
+
+  <!-- ============ MATCHES ============ -->
+  <section id="matches">
+    <h2>Ranked matches</h2>
+    <p class="sub">Score = weighted sum of 7 lifestyle factors. Weights are fixed and visible —
+       no black box. Click <em>Why this score?</em> for the full breakdown.</p>
+    <div class="weights" id="weightChips" aria-label="Scoring weights"></div>
+    <div class="cards" id="matchCards"></div>
+    <div id="matchDetail" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ CONNECT ============ -->
+  <section id="connect">
+    <h2>Connect</h2>
+    <p class="sub">Send interest, then chat. This is a front-end demo — messages stay in your browser.</p>
+    <p id="connectStatus"><strong>Chatting with:</strong> <span id="chatWith">nobody yet — pick “Connect” on a match above.</span></p>
+    <div class="chat-box" id="chatBox">
+      <div class="msg them">Hi! Pick a match above and say hello 👋</div>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <label class="sr-only" for="chatInput">Type a message</label>
+      <input id="chatInput" placeholder="Type a message…" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- ============ ROOMS ============ -->
+  <section id="rooms">
+    <h2>Explore rooms</h2>
+    <p class="sub">Sample room cards (fictional). Shortlist the ones you like — saved in your browser.</p>
+    <div class="grid" style="margin-bottom:16px">
+      <div>
+        <label for="roomCity">Filter by city</label>
+        <select id="roomCity"><option value="">All cities</option></select>
+      </div>
+      <div>
+        <label for="roomBudget">Max rent (₹/month)</label>
+        <input id="roomBudget" type="number" min="0" step="500" placeholder="e.g. 12000">
+      </div>
+    </div>
+    <div class="cards" id="roomCards"></div>
+    <p id="shortlistInfo" style="margin-top:14px"></p>
+  </section>
+
+  <!-- ============ EXPENSE SPLIT ============ -->
+  <section id="split">
+    <h2>Expense splitter</h2>
+    <p class="sub">Split rent, groceries or Wi-Fi equally between roommates.</p>
+    <div class="grid">
+      <div>
+        <label for="splitTotal">Total amount (₹)</label>
+        <input id="splitTotal" type="number" min="0" value="24000">
+      </div>
+      <div>
+        <label for="splitPeople">Number of people</label>
+        <input id="splitPeople" type="number" min="1" value="2">
+      </div>
+    </div>
+    <div class="split-result" id="splitResult" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>Stay safe</h2>
+    <p class="sub" style="margin:0">All profiles and rooms here are fictional demo data.
+      In a real app: verify identity, meet in a public place first, never pay an advance
+      to an unverified person, and put rent/deposit terms in writing.</p>
+  </section>
+</main>
+
+<footer>
+  RoomMatch · Protocol-03 Round 2 “Hostile Takeover” · Challenge CV-P03-022 ·
+  Team APEX KERNEL · Built with HTML, CSS &amp; vanilla JavaScript
+</footer>
+
+<script>
+"use strict";
+/* ================================================================
+   RoomMatch — explainable, rules-based compatibility scoring.
+   Every factor scores 0..1, multiplied by its visible weight.
+   Weights add up to 100, so the total is a percentage.
+   ================================================================ */
+const WEIGHTS = { sleep:20, food:15, cleaning:20, noise:15, guests:10, privacy:10, budget:10 };
+const LABELS  = { sleep:"Sleep schedule", food:"Food", cleaning:"Cleaning",
+                  noise:"Noise", guests:"Guests", privacy:"Privacy", budget:"Budget" };
+
+/* Fictional sample profiles. Profile B is the demo partner for Profile A. */
+const PROFILES = [
+  { id:"B", name:"Bhavya (Profile B)", role:"Student", city:"Bhopal",
+    sleep:"06:30", food:"veg", cleaning:5, noise:1, guests:4, privacy:4, budget:12000,
+    bio:"Early riser, keeps the flat spotless, friends drop by often." },
+  { id:"C", name:"Kabir", role:"Working professional", city:"Bhopal",
+    sleep:"09:00", food:"nonveg", cleaning:2, noise:4, guests:5, privacy:2, budget:15000,
+    bio:"Night owl, loves cooking non-veg and weekend parties." },
+  { id:"D", name:"Diya", role:"Student", city:"Indore",
+    sleep:"06:15", food:"veg", cleaning:4, noise:2, guests:2, privacy:5, budget:10000,
+    bio:"Quiet, studious, needs her own corner and early nights." },
+  { id:"E", name:"Eshan", role:"Student", city:"Bhopal",
+    sleep:"07:30", food:"eggetarian", cleaning:3, noise:3, guests:3, privacy:3, budget:11000,
+    bio:"Balanced routine, weekly cleaning, occasional guests." },
+  { id:"F", name:"Farah", role:"Working professional", city:"Pune",
+    sleep:"05:45", food:"veg", cleaning:4, noise:1, guests:2, privacy:5, budget:18000,
+    bio:"5:45 AM yoga, tidy, needs full privacy, higher budget." },
+  { id:"G", name:"Gaurav", role:"Student", city:"Bhopal",
+    sleep:"11:00", food:"any", cleaning:1, noise:5, guests:5, privacy:1, budget:8000,
+    bio:"Late sleeper, gaming nights, door always open for friends." },
+  { id:"H", name:"Heena", role:"Student", city:"Bhopal",
+    sleep:"06:45", food:"veg", cleaning:4, noise:2, guests:2, privacy:4, budget:12500,
+    bio:"Early riser, tidy, quiet evenings, guests sometimes." },
+  { id:"I", name:"Ishaan", role:"Working professional", city:"Bengaluru",
+    sleep:"08:00", food:"nonveg", cleaning:3, noise:3, guests:4, privacy:3, budget:20000,
+    bio:"Hybrid worker, hosts dinner often, moderate noise." }
+];
+
+const ROOMS = [
+  { id:1, title:"Sunny 2BHK near college", city:"Bhopal", rent:12000, type:"2BHK · Shared",
+    perks:["Furnished","Wi-Fi","Balcony","RO water"] },
+  { id:2, title:"Quiet single room, family area", city:"Bhopal", rent:7500, type:"1 Room · PG",
+    perks:["Meals optional","No late entry issue","Study table"] },
+  { id:3, title:"3BHK flat, one room free", city:"Indore", rent:10000, type:"3BHK · Shared",
+    perks:["2 flatmates","Washing machine","Parking"] },
+  { id:4, title:"Premium 2BHK, gated society", city:"Pune", rent:18000, type:"2BHK · Shared",
+    perks:["Gym","Lift","Power backup","Security"] },
+  { id:5, title:"Budget room near bus stop", city:"Bhopal", rent:6000, type:"1 Room",
+    perks:["Attached bath","Market nearby"] },
+  { id:6, title:"Spacious 2BHK, work-from-home friendly", city:"Bengaluru", rent:20000, type:"2BHK · Shared",
+    perks:["Fibre internet","Desk space","Quiet street"] }
+];
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials = name => name.replace(/\(.*?\)/g,"").trim().split(/\s+/)
+  .slice(0,2).map(w => w[0]).join("").toUpperCase();
+const toMinutes = t => { const [h,m] = t.split(":").map(Number); return h*60 + m; };
+const scaleScore = (a,b) => 1 - Math.abs(a-b)/4;          // 1..5 scales
+function foodScore(a,b){
+  if (a === b) return 1;
+  if (a === "any" || b === "any") return 0.8;
+  const order = { veg:0, eggetarian:1, nonveg:2 };
+  return 1 - Math.abs(order[a]-order[b])/2;               // veg vs non-veg = 0
+}
+function budgetScore(a,b){
+  const diff = Math.abs(a-b), bigger = Math.max(a,b);
+  return Math.max(0, 1 - diff/bigger);                    // same budget = 1
+}
+
+/* ---------- the scoring function (the heart of the app) ---------- */
+function scoreMatch(me, other){
+  const parts = {
+    sleep:    Math.max(0, 1 - Math.abs(toMinutes(me.sleep)-toMinutes(other.sleep))/360),
+    food:     foodScore(me.food, other.food),
+    cleaning: scaleScore(me.cleaning, other.cleaning),
+    noise:    scaleScore(me.noise, other.noise),
+    guests:   scaleScore(me.guests, other.guests),
+    privacy:  scaleScore(me.privacy, other.privacy),
+    budget:   budgetScore(me.budget, other.budget)
+  };
+  let total = 0;
+  for (const key in WEIGHTS) total += parts[key] * WEIGHTS[key];
+  return { total: Math.round(total), parts };
+}
+
+function describe(p){
+  const food = {veg:"Vegetarian",eggetarian:"Eggetarian",nonveg:"Non-vegetarian",any:"Any food"}[p.food];
+  return [`Wakes ${p.sleep}`, food, `Cleaning ${p.cleaning}/5`, `Noise ${p.noise}/5`,
+          `Guests ${p.guests}/5`, `Privacy ${p.privacy}/5`,
+          `Budget ₹${p.budget.toLocaleString("en-IN")}`];
+}
+
+/* ---------- read my profile from the form ---------- */
+function readMe(){
+  return {
+    name: $("name").value.trim() || "You", role: $("role").value,
+    city: $("city").value.trim(), photo: $("photo").value.trim(),
+    sleep: $("sleep").value || "07:00", food: $("food").value,
+    cleaning:+$("cleaning").value, noise:+$("noise").value,
+    guests:+$("guests").value, privacy:+$("privacy").value,
+    budget: Math.max(0, +$("budget").value || 0)
+  };
+}
+
+/* ---------- render ranked matches ---------- */
+let lastRanked = [];
+function renderMatches(){
+  const me = readMe();
+  lastRanked = PROFILES
+    .map(p => ({ profile:p, ...scoreMatch(me,p) }))
+    .sort((a,b) => b.total - a.total);
+
+  $("matchCards").innerHTML = lastRanked.map((m,i) => `
+    <article class="card ${i===0 ? "top" : ""}">
+      <div class="who">
+        <div class="avatar">${esc(initials(m.profile.name))}</div>
+        <div><h3>${esc(m.profile.name)} ${i===0 ? "⭐" : ""}</h3>
+        <div class="meta">${esc(m.profile.role)} · ${esc(m.profile.city)}</div></div>
+      </div>
+      <div class="score">${m.total}% <small>compatible</small></div>
+      <div class="bar" role="img" aria-label="${m.total} percent compatible">
+        <i style="width:${m.total}%"></i></div>
+      <p style="margin:0">${esc(m.profile.bio)}</p>
+      <div class="tags">${describe(m.profile).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="row">
+        <button type="button" data-why="${m.profile.id}">Why this score?</button>
+        <button type="button" class="gold" data-connect="${m.profile.id}">Connect</button>
+      </div>
+    </article>`).join("");
+  $("matchDetail").innerHTML = "";
+}
+
+/* ---------- match detail: breakdown + aligned / friction ---------- */
+function showDetail(id){
+  const me = readMe();
+  const m = lastRanked.find(x => x.profile.id === id);
+  if (!m) return;
+  const rows = Object.keys(WEIGHTS).map(key => {
+    const got = (m.parts[key]*WEIGHTS[key]).toFixed(1);
+    const pct = Math.round(m.parts[key]*100);
+    const note = m.parts[key] >= 0.75 ? '<span class="aligned">Aligned ✓</span>'
+               : m.parts[key] <= 0.4  ? '<span class="friction">Possible friction ⚠</span>'
+               : "Okay";
+    return `<tr><td><strong>${LABELS[key]}</strong></td>
+      <td><div class="mini-bar"><i style="width:${pct}%"></i></div></td>
+      <td>${got} / ${WEIGHTS[key]} pts</td><td>${note}</td></tr>`;
+  }).join("");
+  $("matchDetail").innerHTML = `
+    <div class="detail">
+      <h3 style="margin-top:0">Why ${m.total}% with ${esc(m.profile.name)}?</h3>
+      <p>Your habits vs theirs — every factor, its weight, and the points earned:</p>
+      <table class="breakdown">
+        <tr><th>Factor</th><th>Match</th><th>Points</th><th>Verdict</th></tr>${rows}
+        <tr><td><strong>Total</strong></td><td></td>
+        <td><strong>${m.total} / 100</strong></td><td></td></tr>
+      </table>
+      <p style="margin-bottom:0">Tip: talk about the ⚠ rows before moving in —
+         e.g. guest frequency, quiet hours and cleaning rota.</p>
+    </div>`;
+  $("matchDetail").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+/* ---------- connect / chat demo ---------- */
+let chatPartner = null;
+const interested = new Set();
+function connect(id){
+  const p = PROFILES.find(x => x.id === id);
+  chatPartner = p;
+  interested.add(id);
+  $("chatWith").textContent = `${p.name} (${p.role}, ${p.city}) — interest sent ✓`;
+  addMsg(`Hi! I saw we match well on lifestyle. I wake at ${p.sleep} and my budget is ₹${p.budget.toLocaleString("en-IN")}. Want to talk about rooms?`, "them");
+  $("connect").scrollIntoView({behavior:"smooth"});
+}
+function addMsg(text, who){
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  div.textContent = text;
+  $("chatBox").appendChild(div);
+  $("chatBox").scrollTop = $("chatBox").scrollHeight;
+}
+$("chatForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const text = $("chatInput").value.trim();
+  if (!text) return;
+  if (!chatPartner){ addMsg("Pick “Connect” on a match first 🙂", "them"); return; }
+  addMsg(text, "me");
+  $("chatInput").value = "";
+  setTimeout(() => addMsg(
+    "Sounds good! (Demo reply) Let's fix a time to visit a room together.", "them"), 700);
+});
+
+/* ---------- rooms + shortlist ---------- */
+let shortlist = new Set(JSON.parse(localStorage.getItem("roommatch-shortlist") || "[]"));
+function renderRooms(){
+  const city = $("roomCity").value;
+  const maxRent = +$("roomBudget").value || Infinity;
+  const list = ROOMS.filter(r => (!city || r.city === city) && r.rent <= maxRent);
+  $("roomCards").innerHTML = list.length ? list.map(r => `
+    <article class="card">
+      <h3 style="margin:0">${esc(r.title)}</h3>
+      <div class="meta">${esc(r.type)} · ${esc(r.city)}</div>
+      <div class="room-price">₹${r.rent.toLocaleString("en-IN")}<small style="font-size:.85rem;color:var(--muted)"> /month</small></div>
+      <div class="tags">${r.perks.map(p=>`<span class="tag">${esc(p)}</span>`).join("")}</div>
+      <div class="row">
+        <button type="button" class="${shortlist.has(r.id) ? "gold" : "ghost"}"
+          data-shortlist="${r.id}">${shortlist.has(r.id) ? "♥ Shortlisted" : "♡ Shortlist"}</button>
+      </div>
+    </article>`).join("")
+    : "<p>No sample rooms match that filter. Try a higher budget.</p>";
+  $("shortlistInfo").innerHTML = shortlist.size
+    ? `<span class="saved">♥ ${shortlist.size} room(s) shortlisted</span> — saved in this browser.`
+    : "No rooms shortlisted yet.";
+}
+
+/* ---------- expense splitter ---------- */
+function renderSplit(){
+  const total = +$("splitTotal").value || 0;
+  const people = Math.max(1, +$("splitPeople").value || 1);
+  const each = total / people;
+  $("splitResult").textContent =
+    `₹${total.toLocaleString("en-IN")} ÷ ${people} = ₹${each.toLocaleString("en-IN",{maximumFractionDigits:2})} per person`;
+}
+
+/* ---------- wiring ---------- */
+$("weightChips").innerHTML = Object.keys(WEIGHTS)
+  .map(k => `<span class="weight">${LABELS[k]} · ${WEIGHTS[k]} pts</span>`).join("");
+[...new Set(ROOMS.map(r => r.city))].forEach(c => {
+  const o = document.createElement("option"); o.value = o.textContent = c;
+  $("roomCity").appendChild(o);
+});
+$("profileForm").addEventListener("submit", e => {
+  e.preventDefault(); renderMatches();
+  $("matches").scrollIntoView({behavior:"smooth"});
+});
+$("profileForm").addEventListener("change", renderMatches);
+$("resetDemo").addEventListener("click", () => location.reload());
+document.addEventListener("click", e => {
+  const why = e.target.closest("[data-why]");
+  const con = e.target.closest("[data-connect]");
+  const sho = e.target.closest("[data-shortlist]");
+  if (why) showDetail(why.dataset.why);
+  if (con) connect(con.dataset.connect);
+  if (sho){
+    const id = +sho.dataset.shortlist;
+    shortlist.has(id) ? shortlist.delete(id) : shortlist.add(id);
+    localStorage.setItem("roommatch-shortlist", JSON.stringify([...shortlist]));
+    renderRooms();
+  }
+});
+$("roomCity").addEventListener("change", renderRooms);
+$("roomBudget").addEventListener("input", renderRooms);
+$("splitTotal").addEventListener("input", renderSplit);
+$("splitPeople").addEventListener("input", renderSplit);
+
+/* first paint: demo Profile A vs everyone (Profile B should top, ~91%) */
+renderMatches(); renderRooms(); renderSplit();
+</script>
+</body>
+</html>
