@@ -79,6 +79,21 @@
   .split-result{font-size:1.3rem;font-weight:800;color:var(--green);margin-top:12px}
   footer{background:var(--green);color:#efe6c8;text-align:center;padding:26px 18px;font-size:.92rem}
   .sr-only{position:absolute;left:-9999px}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 6px}
+  .hero-actions a{text-decoration:none}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .stat{background:rgba(247,240,220,.12);border:1px solid rgba(247,240,220,.4);border-radius:14px;padding:10px 16px;min-width:130px}
+  .stat b{display:block;font-size:1.35rem;color:var(--gold2)}
+  .stat span{font-size:.85rem;color:#efe6c8}
+  .top-label{display:inline-block;background:var(--gold);color:#241d00;font-weight:800;border-radius:999px;padding:3px 12px;font-size:.8rem}
+  .table-wrap{overflow-x:auto}
+  .verdict-line{font-weight:700;color:var(--green)}
+  @media(max-width:520px){
+    header{padding:12px 14px} nav a{margin-left:8px;font-size:.88rem}
+    .hero{padding:30px 18px} section{padding:18px 14px}
+    .cards{grid-template-columns:1fr} .score{font-size:1.7rem}
+    .chat-form{flex-direction:column} .stat{min-width:calc(50% - 5px)}
+  }
 </style>
 </head>
 <body>
@@ -106,6 +121,16 @@
       <span class="step">4 Matches</span><span class="arrow">→</span>
       <span class="step">5 Connect</span><span class="arrow">→</span>
       <span class="step">6 Explore Rooms</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#matches"><button type="button" class="gold">See ranked matches ↓</button></a>
+      <a href="#profile"><button type="button" class="ghost">Edit my preferences</button></a>
+    </div>
+    <div class="stats" aria-label="Prototype highlights">
+      <div class="stat"><b>91%</b><span>Demo match A ↔ B</span></div>
+      <div class="stat"><b>7 factors</b><span>Visible weights = 100</span></div>
+      <div class="stat"><b>8 profiles</b><span>Fictional sample data</span></div>
+      <div class="stat"><b>0 black box</b><span>Every point explained</span></div>
     </div>
   </div>
 
@@ -381,6 +406,7 @@ function renderMatches(){
 
   $("matchCards").innerHTML = lastRanked.map((m,i) => `
     <article class="card ${i===0 ? "top" : ""}">
+      ${i===0 ? '<span class="top-label">⭐ Top match</span>' : ""}
       <div class="who">
         <div class="avatar">${esc(initials(m.profile.name))}</div>
         <div><h3>${esc(m.profile.name)} ${i===0 ? "⭐" : ""}</h3>
@@ -418,11 +444,13 @@ function showDetail(id){
     <div class="detail">
       <h3 style="margin-top:0">Why ${m.total}% with ${esc(m.profile.name)}?</h3>
       <p>Your habits vs theirs — every factor, its weight, and the points earned:</p>
-      <table class="breakdown">
+      <p class="verdict-line">Aligned: ${Object.keys(WEIGHTS).filter(k=>m.parts[k]>=0.75).map(k=>LABELS[k]).join(", ") || "none yet"}.
+      Discuss first: ${Object.keys(WEIGHTS).filter(k=>m.parts[k]<=0.4).map(k=>LABELS[k]).join(", ") || "no major friction 🎉"}.</p>
+      <div class="table-wrap"><table class="breakdown">
         <tr><th>Factor</th><th>Match</th><th>Points</th><th>Verdict</th></tr>${rows}
         <tr><td><strong>Total</strong></td><td></td>
         <td><strong>${m.total} / 100</strong></td><td></td></tr>
-      </table>
+      </table></div>
       <p style="margin-bottom:0">Tip: talk about the ⚠ rows before moving in —
          e.g. guest frequency, quiet hours and cleaning rota.</p>
     </div>`;
