@@ -56,8 +56,10 @@
     '}',
     'void main() {',
     '  vec3 N = normalize(vNormal);',
-    '  float bands = sin(vPos.y * 6.5 + sin(vPos.x * 3.5 + uTime * 0.8) * 1.6',
-    '                    + sin(vPos.z * 3.0 - uTime * 0.5) * 1.2 + uTime * 0.6);',
+    '  float lon = atan(vPos.z, vPos.x);', // longitude: sweeps round as globe spins
+    '  float bands = sin(vPos.y * 6.5 + sin(vPos.x * 3.5 + uTime * 1.6) * 1.6',
+    '                    + sin(vPos.z * 3.0 - uTime * 1.0) * 1.2 + uTime * 1.2',
+    '                    + sin(lon * 3.0 + vPos.y * 2.0) * 1.9);',
     '  float t = bands * 0.5 + 0.5;',
     '  vec3 col;',
     '  if (uMode > 1.5) {', // blue blob
@@ -103,9 +105,9 @@
 
   // Positions as fractions of the hero box, matching the approved graphic.
   var spots = [
-    { mesh: big,  x: 0.802, y: 0.637, r: 0.340, spin: 0.28 },
-    { mesh: gold, x: 0.450, y: 0.845, r: 0.086, spin: 0.45 },
-    { mesh: blue, x: 0.060, y: 0.205, r: 0.175, spin: 0.18 }
+    { mesh: big,  x: 0.802, y: 0.637, r: 0.340, spin: 1.15 }, // ~5.5s per full round
+    { mesh: gold, x: 0.450, y: 0.845, r: 0.086, spin: 1.70 },
+    { mesh: blue, x: 0.060, y: 0.205, r: 0.175, spin: 0.75 }
   ];
 
   function layout() {
@@ -145,9 +147,9 @@
     mx += (tx - mx) * 0.04;
     my += (ty - my) * 0.04;
     spots.forEach(function (s, i) {
-      s.mesh.rotation.y = t * s.spin + mx * 0.9;          // the globe spins
-      s.mesh.rotation.x = 0.22 + Math.sin(t * 0.35 + i) * 0.10 + my * 0.55;
-      s.mesh.rotation.z = Math.sin(t * 0.22 + i * 2.1) * 0.06;
+      s.mesh.rotation.y = t * s.spin + mx * 0.9;          // the globe spins round, continuously
+      s.mesh.rotation.x = 0.30 + Math.sin(t * 0.35 + i) * 0.08 + my * 0.55;
+      s.mesh.rotation.z = 0.28 + Math.sin(t * 0.22 + i * 2.1) * 0.05; // tilted axis, spin reads clearly
       s.mesh.material.uniforms.uTime.value = t;
     });
     renderer.render(scene, camera);
