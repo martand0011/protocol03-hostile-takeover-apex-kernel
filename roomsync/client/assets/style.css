@@ -72,3 +72,57 @@ footer a{color:var(--gold2)}
 .avatar{flex:0 0 64px}
 .navlinks a.active,.navlinks a:hover{color:var(--gold2)}
 .icon{color:var(--gold2)}
+
+/* --- Premium motion polish (GSAP) --- */
+body{opacity:0;transition:opacity .35s ease}
+body.page-enter{opacity:1}
+body.page-exit{opacity:0}
+.hero{position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none;opacity:.55}
+.orb1{width:340px;height:340px;right:-80px;top:-120px;background:radial-gradient(circle,#e8c76655,#e8c76600 70%)}
+.orb2{width:240px;height:240px;left:-60px;bottom:-110px;background:radial-gradient(circle,#2a7a5266,#2a7a5200 70%)}
+.hero .wrap{position:relative;z-index:1}
+.word{display:inline-block;overflow:hidden;vertical-align:bottom}
+.word>span{display:inline-block;will-change:transform}
+.card{transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:#c9a22788;box-shadow:0 20px 45px rgba(0,0,0,.35)}
+.btn{will-change:transform}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e8c766;outline-offset:2px}
+.agreement-doc{padding:34px}
+.navlinks{font-size:14px;gap:14px}
+@media(max-width:1100px){.navlinks{gap:10px;font-size:13px}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  body{opacity:1}
+}
+@media print{.topbar,footer,.filters,.btn{display:none!important}body{background:#fff;color:#111}.card{background:#fff;color:#111;border-color:#ccc}}
+.logo small{white-space:nowrap;font-size:9px}
+.nav{max-width:1240px}
+@media(min-width:821px){.navlinks{flex-wrap:nowrap}.navlinks a{white-space:nowrap}}
+
+/* --- Awwwards-level motion layer (original) --- */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero-veil{position:absolute;inset:0;z-index:0;background:radial-gradient(60% 80% at 78% 40%,transparent 30%,rgba(6,20,13,.55) 100%);pointer-events:none}
+.hero h1{background:linear-gradient(92deg,#fff 20%,#e8c766 55%,#7fd6a4 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .word>span{background:inherit;-webkit-background-clip:text;background-clip:text}
+.curtain{position:fixed;inset:0;z-index:200;background:linear-gradient(135deg,#0b3d2e,#071a12 60%);display:grid;place-items:center;transform:translateY(101%);transition:transform .42s cubic-bezier(.76,0,.24,1);pointer-events:none}
+.curtain span{font-family:Georgia,serif;font-size:34px;color:#e8c766;letter-spacing:2px;opacity:0;transition:opacity .25s}
+.curtain.cover{transform:translateY(0)}.curtain.cover span{opacity:1}
+.cursor-glow{position:fixed;top:0;left:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(201,162,39,.13),transparent 65%);mix-blend-mode:screen}
+.topbar{transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+.topbar.scrolled{background:rgba(7,26,18,.82);backdrop-filter:blur(14px);box-shadow:0 12px 34px rgba(0,0,0,.4)}
+.navlinks a{position:relative}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:#e8c766;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.76,0,.24,1)}
+.navlinks a:hover::after,.navlinks a.active::after{transform:scaleX(1);transform-origin:left}
+.card,.score-card{position:relative;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.card::before,.score-card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(232,199,102,.14),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before,.score-card:hover::before{opacity:1}
+.marquee{overflow:hidden;background:#0b3d2e;border-block:1px solid #c9a22755;padding:14px 0}
+.marquee-track{display:flex;width:max-content;animation:marquee 26s linear infinite;font-family:Georgia,serif;font-size:19px;color:#e8c766;letter-spacing:1px;white-space:nowrap}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .55s ease}
+.btn:hover::after{left:130%}
+@media(max-width:700px){.cursor-glow{display:none}.marquee-track{font-size:16px;animation-duration:20s}}
+@media (prefers-reduced-motion: reduce){.marquee-track{animation:none}.curtain{display:none}#hero3d{display:none}}

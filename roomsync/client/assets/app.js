@@ -38,22 +38,22 @@ const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
 function bars(b){return Object.keys(WEIGHTS).map(k=>`<div class="bar-row"><span>${LABELS[k]} (${WEIGHTS[k]}%)</span><div class="bar"><i style="width:${b[k]}%"></i></div><span>${b[k]}</span></div>`).join('');}
 function matchCard(m){const p=m.profile;return `<article class="card"><div class="match-head"><div class="avatar">${p.name[0]}</div><div><h3>${p.name}</h3><div>${p.role} · ${p.city}</div><div class="price" style="font-size:18px">${inr(p.preferences.budget)}/mo</div></div><div class="score-badge"><b>${m.overallScore}%</b><span>match</span></div></div>
 <p>${p.bio}</p><div>${m.alignedHabits.map(a=>`<span class="pill">✓ ${a}</span>`).join('')}${m.frictionPoints.map(a=>`<span class="pill warn">⚠ ${a}</span>`).join('')}</div>
-<p style="margin-top:16px"><a class="btn small" href="match-details.html?id=${p.id}">View Profile</a> <a class="btn small gold" href="connections.html?id=${p.id}">Connect</a> <button class="btn small ghost" onclick="toast('Saved ${p.name} ♥')">♥ Save</button></p></article>`;}
+<p style="margin-top:16px"><a class="btn small" href="match-details.html?id=${p.id}">View Profile</a> <a class="btn small gold" href="connections.html?id=${p.id}">Connect</a> <button class="btn small ghost" onclick="toast('Saved ${p.name} ♥')">♥ Save</button> <a class="btn small ghost" href="agreement.html">Agreement</a></p></article>`;}
 function roomCard(r){return `<article class="card"><div class="room-img">🏠</div><span class="pill goldp">Fictional sample</span><h3>${r.title}</h3><div>${r.location}, ${r.city} · ${r.occupants} occupants · ${r.furnishing}</div><p>${r.amenities}</p><div class="price">${inr(r.rent)}/mo</div><div>Deposit ${inr(r.deposit)}</div><p><a class="btn small" href="room-details.html?id=${r.id}">View Room</a> <button class="btn small ghost" onclick="toast('Room saved ♥')">♥ Save</button></p></article>`;}
 // Nav + footer (consistent on every page)
 document.addEventListener('DOMContentLoaded',()=>{
  const page=document.body.dataset.page||'';
- const links=[['index.html','Home','home'],['dashboard.html','Dashboard','dashboard'],['matches.html','Matches','matches'],['rooms.html','Rooms','rooms'],['conflict-radar.html','Conflict Radar','radar'],['whatif.html','What-If','whatif'],['connections.html','Connections','connections'],['expenses.html','Expenses','expenses']];
- document.getElementById('nav').innerHTML=`<div class="topbar"><nav class="nav"><a class="logo" href="index.html"><span class="logo-mark">⌂</span><span>RoomSync<small>Live Better Together</small></span></a>
+ const links=[['index.html','Home','home'],['dashboard.html','Dashboard','dashboard'],['matches.html','Matches','matches'],['rooms.html','Rooms','rooms'],['conflict-radar.html','Conflict Radar','radar'],['whatif.html','What-If','whatif'],['connections.html','Connections','connections'],['expenses.html','Expenses','expenses'],['about.html','About','about'],['agreement.html','Agreement','agreement'],['settings.html','Settings','settings']];
+ document.getElementById('nav').innerHTML=`<div class="topbar"><nav class="nav"><a class="logo" href="index.html"><span class="logo-mark">⌂</span><span>RoomSync<small>Find Your Vibe. Share Your Space.</small></span></a>
  <button class="burger" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
  <div class="navlinks">${links.map(([h,t,k])=>`<a href="${h}" class="${page===k?'active':''}">${t}</a>`).join('')}<a href="login.html" class="btn small gold">Login</a></div></nav></div>`;
  document.getElementById('foot').innerHTML=`<footer><div class="wrap foot-grid">
- <div><div class="logo" style="color:#fff"><span class="logo-mark">⌂</span> RoomSync</div><p>Live Better Together. Lifestyle-based roommate matching — Protocol-03, Challenge CV-P03-022, Team APEX KERNEL.</p></div>
+ <div><div class="logo" style="color:#fff"><span class="logo-mark">⌂</span> RoomSync</div><p>Find Your Vibe. Share Your Space. Lifestyle-based roommate matching — Protocol-03, Challenge CV-P03-022, Team APEX KERNEL.</p></div>
  <div><h3>Explore</h3><p><a href="matches.html">Find Roommates</a><br><a href="rooms.html">Explore Rooms</a><br><a href="dashboard.html">Dashboard</a></p></div>
- <div><h3>Tools</h3><p><a href="conflict-radar.html">Conflict Radar</a><br><a href="whatif.html">What-If Simulator</a><br><a href="expenses.html">Expense Tracker</a></p></div>
+ <div><h3>Tools</h3><p><a href="conflict-radar.html">Conflict Radar</a><br><a href="whatif.html">What-If Simulator</a><br><a href="expenses.html">Expense Tracker</a><br><a href="agreement.html">Roommate Agreement</a><br><a href="about.html">About RoomSync</a><br><a href="settings.html">Settings</a></p></div>
  <div><h3>Safety</h3><p>Scores are decision-support, not guarantees. Meet in public places, verify independently, never pay advance to strangers. All profiles & rooms are fictional demo data.</p></div>
  </div></footer>`;
- const R={home:renderHome,dashboard:renderDashboard,matches:renderMatches,details:renderDetails,radar:renderRadar,whatif:renderWhatif,rooms:renderRooms,roomDetails:renderRoomDetails,connections:renderConnections,expenses:renderExpenses,profile:renderProfile,questionnaire:renderQuestionnaire};
+ const R={home:renderHome,dashboard:renderDashboard,matches:renderMatches,details:renderDetails,radar:renderRadar,whatif:renderWhatif,rooms:renderRooms,roomDetails:renderRoomDetails,connections:renderConnections,expenses:renderExpenses,profile:renderProfile,questionnaire:renderQuestionnaire,agreement:renderAgreement,settings:renderSettings};
  if(R[page])R[page]();
 });
 function renderHome(){const top=ranked().slice(0,3);
@@ -123,3 +123,55 @@ async function doSignup(e){e.preventDefault();const name=document.getElementById
  try{const r=await api('/api/auth/register',{method:'POST',body:JSON.stringify({name,email,password,role:document.getElementById('role').value,city:'Bhopal'})});localStorage.setItem('rs_token',r.token);}
  catch(err){localStorage.setItem('rs_token','demo-static');}
  toast('Account created (demo) ✓');setTimeout(()=>location.href='questionnaire.html',600);}
+
+// --- Upgrade: About / Settings / Agreement ---
+function renderAgreement(){
+  const sel=document.getElementById('a-who');
+  if(sel && !sel.options.length){
+    sel.innerHTML=DEMO_PROFILES.filter(p=>p.id!==me().id).map(p=>`<option value="${p.id}">${p.name} — ${compatibility(me(),p).overallScore}% match</option>`).join('');
+    sel.addEventListener('change',renderAgreement);
+  }
+  const p=DEMO_PROFILES.find(x=>x.id===(sel?sel.value:'p2'))||DEMO_PROFILES[1];
+  const a=me(), m=compatibility(a,p), A=a.preferences, B=p.preferences;
+  const quiet=Math.max(A.wakeHour,B.wakeHour)>=9?'11 PM – 7 AM (late riser in house: headphones after 11 PM)':'10 PM – 6 AM';
+  const guests=Math.min(A.guests,B.guests)<=2?'Guests max 2 evenings/week, inform 1 day before, leave by 10 PM':'Guests welcome with 1-day notice, common area only after 10 PM';
+  const clean=Math.max(A.cleanliness,B.cleanliness)>=4?'Daily kitchen reset + weekly deep-clean rota (alternate weeks)':'Weekly cleaning rota, kitchen cleaned same day';
+  const food=A.food===B.food?`Shared ${A.food} kitchen, split grocery list weekly`:`Separate shelves (${A.food} / ${B.food}), shared staples split equally, no judgement`;
+  const budget=Math.round((A.budget+B.budget)/2);
+  document.getElementById('agreement-doc').innerHTML=`
+  <article class="card agreement-doc">
+    <div class="eyebrow" style="color:#c9a227">RoomSync suggested agreement</div>
+    <h2 style="margin:8px 0">${a.name} 🤝 ${p.name}</h2>
+    <p><span class="pill">Compatibility ${m.overallScore}%</span>
+    ${m.alignedHabits.map(x=>`<span class="pill">✓ ${x}</span>`).join('')}
+    ${m.frictionPoints.map(x=>`<span class="pill warn">⚠ Discuss: ${x}</span>`).join('')}</p>
+    <div class="grid">
+      <div class="card"><h3>🌙 Quiet hours</h3><p>${quiet}. Wake times: ${A.wakeHour}:00 vs ${B.wakeHour}:00.</p></div>
+      <div class="card"><h3>🧹 Cleaning</h3><p>${clean}.</p></div>
+      <div class="card"><h3>👥 Guest policy</h3><p>${guests}.</p></div>
+      <div class="card"><h3>🍽 Food & kitchen</h3><p>${food}.</p></div>
+      <div class="card"><h3>💰 Shared expenses</h3><p>Target budget ${inr(budget)}/person/month. Rent, WiFi, electricity split 50-50, settled by the 5th. Track in <a href="expenses.html">Expense Tracker</a><br><a href="agreement.html">Roommate Agreement</a><br><a href="about.html">About RoomSync</a><br><a href="settings.html">Settings</a>.</p></div>
+      <div class="card"><h3>🔒 Privacy</h3><p>Knock-first rule, personal space respected, no entering each other's room without permission.</p></div>
+    </div>
+    <p class="notice" style="margin-top:18px">This is a suggested demo agreement generated from lifestyle preferences — <b>not a legal contract</b>. Discuss every point in person, meet in a public place first, and verify arrangements independently.</p>
+    <p><button class="btn gold" onclick="toast('Agreement accepted (demo) ✓')">We Agree (demo)</button>
+    <a class="btn ghost" href="connections.html?id=${p.id}">Discuss with ${p.name}</a></p>
+  </article>`;
+}
+function saveSettings(){
+  const s={name:document.getElementById('s-name').value,city:document.getElementById('s-city').value,
+    notify:document.getElementById('s-notify').checked,motion:document.getElementById('s-motion').checked};
+  localStorage.setItem('rs_settings',JSON.stringify(s));
+  const p=me(); if(s.name)p.name=s.name; p.city=s.city; localStorage.setItem('rs_profile',JSON.stringify(p));
+  toast('Settings saved ✓');
+}
+function logoutDemo(){localStorage.removeItem('rs_token');toast('Logged out (demo)');setTimeout(()=>location.href='login.html',600);}
+function resetDemo(){localStorage.removeItem('rs_profile');localStorage.removeItem('rs_settings');toast('Demo data reset ✓');setTimeout(()=>location.href='dashboard.html',600);}
+function renderSettings(){
+  try{const s=JSON.parse(localStorage.getItem('rs_settings'))||{};
+    document.getElementById('s-name').value=s.name||me().name;
+    document.getElementById('s-city').value=s.city||me().city;
+    document.getElementById('s-notify').checked=!!s.notify;
+    document.getElementById('s-motion').checked=!!s.motion;
+  }catch(e){}
+}
