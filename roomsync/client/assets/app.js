@@ -22,7 +22,7 @@ const DEMO_ROOMS=[
  ['r6','Student hostel room','Delhi','Laxmi Nagar',9000,9000,3,'Meals · WiFi','Semi-furnished'],
  ['r7','Green view 3BHK','Bhopal','Arera Colony',14000,25000,3,'Balcony · WiFi · Kitchen','Furnished'],
  ['r8','Cozy 1RK','Indore','Palasia',10000,15000,2,'WiFi · Kitchen','Semi-furnished']
-].map(([id,title,city,location,rent,deposit,occupants,amenities,furnishing])=>({id,title,city,location,rent,deposit,occupants,amenities,furnishing,description:'Fictional sample listing for demo only. Not a verified property.'}));
+].map(([id,title,city,location,rent,deposit,occupants,amenities,furnishing])=>({id,title,city,location,rent,deposit,occupants,amenities,furnishing,description:'Fictional sample listing for demo only. Not a verified property.',image:'assets/rooms/'+id+'.jpg',imageAlt:title+' — '+furnishing.toLowerCase()+' sample room photo, '+amenities.toLowerCase()}));
 const scale=(a,b)=>Math.max(0,100-Math.abs(a-b)/4*100);
 function foodScore(a,b){if(a===b)return 100;if(a==='any'||b==='any')return 80;const v=['vegetarian','vegan','eggetarian'];return v.includes(a)&&v.includes(b)?70:0;}
 function compatibility(A,B){const p=A.preferences,q=B.preferences;
@@ -48,7 +48,7 @@ function bars(b){return Object.keys(WEIGHTS).map(k=>`<div class="bar-row"><span>
 function matchCard(m){const p=m.profile;return `<article class="card"><div class="match-head"><div class="avatar">${esc(p.name[0])}</div><div><h3>${esc(p.name)}</h3><div>${esc(p.role)} · ${esc(p.city)}</div><div class="price" style="font-size:18px">${inr(p.preferences.budget)}/mo</div></div><div class="score-badge"><b>${m.overallScore}%</b><span>match</span></div></div>
 <p>${esc(p.bio)}</p><div>${m.alignedHabits.map(a=>`<span class="pill">✓ ${esc(a)}</span>`).join('')}${m.frictionPoints.map(a=>`<span class="pill warn">⚠ ${esc(a)}</span>`).join('')}</div>
 <p style="margin-top:16px"><a class="btn small" href="match-details.html?id=${encodeURIComponent(p.id)}">View Profile</a> <a class="btn small gold" href="connections.html?id=${encodeURIComponent(p.id)}">Connect</a> ${saveBtn('rs_saved_profiles',p.id,'Profile')} <a class="btn small ghost" href="agreement.html">Agreement</a></p></article>`;}
-function roomCard(r){return `<article class="card"><div class="room-img">🏠</div><span class="pill goldp">Fictional sample</span><h3>${esc(r.title)}</h3><div>${esc(r.location)}, ${esc(r.city)} · ${r.occupants} occupants · ${esc(r.furnishing)}</div><p>${esc(r.amenities)}</p><div class="price">${inr(r.rent)}/mo</div><div>Deposit ${inr(r.deposit)}</div><p><a class="btn small" href="room-details.html?id=${encodeURIComponent(r.id)}">View Room</a> ${saveBtn('rs_saved_rooms',r.id,'Room')}</p></article>`;}
+function roomCard(r){const img=r.image||('assets/rooms/'+r.id+'.jpg');return `<article class="card"><div class="room-img"><img loading="lazy" src="${esc(img)}" alt="${esc(r.imageAlt||r.title)}" onerror="this.onerror=null;this.src='assets/room.jpg'"></div><span class="pill goldp">Fictional sample</span><h3>${esc(r.title)}</h3><div>${esc(r.location)}, ${esc(r.city)} · ${r.occupants} occupants · ${esc(r.furnishing)}</div><p>${esc(r.amenities)}</p><div class="price">${inr(r.rent)}/mo</div><div>Deposit ${inr(r.deposit)}</div><p><a class="btn small" href="room-details.html?id=${encodeURIComponent(r.id)}">View Room</a> ${saveBtn('rs_saved_rooms',r.id,'Room')}</p></article>`;}
 // Nav + footer (consistent on every page)
 document.addEventListener('DOMContentLoaded',()=>{
  const page=document.body.dataset.page||'';
