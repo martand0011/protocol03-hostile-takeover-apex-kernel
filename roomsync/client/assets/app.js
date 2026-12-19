@@ -35,17 +35,26 @@ function ranked(){const m=me();return DEMO_PROFILES.filter(p=>p.id!==m.id).map(p
 async function api(path,opts={}){const t=localStorage.getItem('rs_token');const r=await fetch(path,{headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},...opts});if(!r.ok)throw new Error('api');return r.json();}
 function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),3200);}
 const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtWake=h=>{h=Number(h);if(!isFinite(h))return '—';const hh=Math.floor(h),mm=Math.round((h-hh)*60);return hh+':'+String(mm).padStart(2,'0');};
+const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+function savedSet(key){try{return new Set(JSON.parse(localStorage.getItem(key))||[])}catch{return new Set()}}
+window.toggleSave=(btn,key,id,label)=>{const set=savedSet(key);const on=!set.has(id);on?set.add(id):set.delete(id);localStorage.setItem(key,JSON.stringify([...set]));
+ btn.setAttribute('aria-pressed',on);btn.textContent=on?'♥ Saved':'♥ Save';toast(on?label+' saved ♥':label+' removed from saved');};
+const saveBtn=(key,id,label)=>{const on=savedSet(key).has(id);return `<button class="btn small ghost" aria-pressed="${on}" onclick="toggleSave(this,'${key}','${id}','${label}')">${on?'♥ Saved':'♥ Save'}</button>`;};
+function notFound(title,backHref,backLabel){document.querySelector('section .wrap').innerHTML=`<div class="card"><h2>${esc(title)} not found</h2><p>This demo link does not match any fictional sample data.</p><p><a class="btn gold" href="${backHref}">${esc(backLabel)}</a></p></div>`;}
+
 function bars(b){return Object.keys(WEIGHTS).map(k=>`<div class="bar-row"><span>${LABELS[k]} (${WEIGHTS[k]}%)</span><div class="bar"><i style="width:${b[k]}%"></i></div><span>${b[k]}</span></div>`).join('');}
-function matchCard(m){const p=m.profile;return `<article class="card"><div class="match-head"><div class="avatar">${p.name[0]}</div><div><h3>${p.name}</h3><div>${p.role} · ${p.city}</div><div class="price" style="font-size:18px">${inr(p.preferences.budget)}/mo</div></div><div class="score-badge"><b>${m.overallScore}%</b><span>match</span></div></div>
-<p>${p.bio}</p><div>${m.alignedHabits.map(a=>`<span class="pill">✓ ${a}</span>`).join('')}${m.frictionPoints.map(a=>`<span class="pill warn">⚠ ${a}</span>`).join('')}</div>
-<p style="margin-top:16px"><a class="btn small" href="match-details.html?id=${p.id}">View Profile</a> <a class="btn small gold" href="connections.html?id=${p.id}">Connect</a> <button class="btn small ghost" onclick="toast('Saved ${p.name} ♥')">♥ Save</button> <a class="btn small ghost" href="agreement.html">Agreement</a></p></article>`;}
-function roomCard(r){return `<article class="card"><div class="room-img">🏠</div><span class="pill goldp">Fictional sample</span><h3>${r.title}</h3><div>${r.location}, ${r.city} · ${r.occupants} occupants · ${r.furnishing}</div><p>${r.amenities}</p><div class="price">${inr(r.rent)}/mo</div><div>Deposit ${inr(r.deposit)}</div><p><a class="btn small" href="room-details.html?id=${r.id}">View Room</a> <button class="btn small ghost" onclick="toast('Room saved ♥')">♥ Save</button></p></article>`;}
+function matchCard(m){const p=m.profile;return `<article class="card"><div class="match-head"><div class="avatar">${esc(p.name[0])}</div><div><h3>${esc(p.name)}</h3><div>${esc(p.role)} · ${esc(p.city)}</div><div class="price" style="font-size:18px">${inr(p.preferences.budget)}/mo</div></div><div class="score-badge"><b>${m.overallScore}%</b><span>match</span></div></div>
+<p>${esc(p.bio)}</p><div>${m.alignedHabits.map(a=>`<span class="pill">✓ ${esc(a)}</span>`).join('')}${m.frictionPoints.map(a=>`<span class="pill warn">⚠ ${esc(a)}</span>`).join('')}</div>
+<p style="margin-top:16px"><a class="btn small" href="match-details.html?id=${encodeURIComponent(p.id)}">View Profile</a> <a class="btn small gold" href="connections.html?id=${encodeURIComponent(p.id)}">Connect</a> ${saveBtn('rs_saved_profiles',p.id,'Profile')} <a class="btn small ghost" href="agreement.html">Agreement</a></p></article>`;}
+function roomCard(r){return `<article class="card"><div class="room-img">🏠</div><span class="pill goldp">Fictional sample</span><h3>${esc(r.title)}</h3><div>${esc(r.location)}, ${esc(r.city)} · ${r.occupants} occupants · ${esc(r.furnishing)}</div><p>${esc(r.amenities)}</p><div class="price">${inr(r.rent)}/mo</div><div>Deposit ${inr(r.deposit)}</div><p><a class="btn small" href="room-details.html?id=${encodeURIComponent(r.id)}">View Room</a> ${saveBtn('rs_saved_rooms',r.id,'Room')}</p></article>`;}
 // Nav + footer (consistent on every page)
 document.addEventListener('DOMContentLoaded',()=>{
  const page=document.body.dataset.page||'';
  const links=[['index.html','Home','home'],['dashboard.html','Dashboard','dashboard'],['matches.html','Matches','matches'],['rooms.html','Rooms','rooms'],['conflict-radar.html','Conflict Radar','radar'],['whatif.html','What-If','whatif'],['connections.html','Connections','connections'],['expenses.html','Expenses','expenses'],['about.html','About','about'],['agreement.html','Agreement','agreement'],['settings.html','Settings','settings']];
  document.getElementById('nav').innerHTML=`<div class="topbar"><nav class="nav"><a class="logo" href="index.html"><span class="logo-mark">⌂</span><span>RoomSync<small>Find Your Vibe. Share Your Space.</small></span></a>
- <button class="burger" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+ <button class="burger" aria-label="Toggle menu" aria-expanded="false" onclick="const n=document.querySelector('.navlinks');this.setAttribute('aria-expanded',n.classList.toggle('open'))">☰</button>
  <div class="navlinks">${links.map(([h,t,k])=>`<a href="${h}" class="${page===k?'active':''}">${t}</a>`).join('')}<a href="login.html" class="btn small gold">Login</a></div></nav></div>`;
  document.getElementById('foot').innerHTML=`<footer><div class="wrap foot-grid">
  <div><div class="logo" style="color:#fff"><span class="logo-mark">⌂</span> RoomSync</div><p>Find Your Vibe. Share Your Space. Lifestyle-based roommate matching — Protocol-03, Challenge CV-P03-022, Team APEX KERNEL.</p></div>
@@ -54,6 +63,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  <div><h3>Safety</h3><p>Scores are decision-support, not guarantees. Meet in public places, verify independently, never pay advance to strangers. All profiles & rooms are fictional demo data.</p></div>
  </div></footer>`;
  const R={home:renderHome,dashboard:renderDashboard,matches:renderMatches,details:renderDetails,radar:renderRadar,whatif:renderWhatif,rooms:renderRooms,roomDetails:renderRoomDetails,connections:renderConnections,expenses:renderExpenses,profile:renderProfile,questionnaire:renderQuestionnaire,agreement:renderAgreement,settings:renderSettings};
+ const navlinks=document.querySelector('.navlinks'),burger=document.querySelector('.burger');
+ const closeMenu=()=>{navlinks.classList.remove('open');burger.setAttribute('aria-expanded','false');};
+ navlinks.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
+ document.addEventListener('click',e=>{if(navlinks.classList.contains('open')&&!e.target.closest('.nav'))closeMenu();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+ if(location.hash){const t=document.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),50);}
  if(R[page])R[page]();
 });
 function renderHome(){const top=ranked().slice(0,3);
@@ -66,22 +81,22 @@ function renderDashboard(){const r=ranked();const m=me();
  document.getElementById('dash-matches').innerHTML=r.slice(0,3).map(matchCard).join('');
  document.getElementById('dash-rooms').innerHTML=DEMO_ROOMS.slice(0,3).map(roomCard).join('');
  document.getElementById('dash-name').textContent=m.name;
- document.getElementById('dash-summary').innerHTML=`Wake ${m.preferences.wakeHour}:00 · Cleanliness ${m.preferences.cleanliness}/5 · ${m.preferences.food} · Budget ${inr(m.preferences.budget)} · ${m.city}`;}
+ document.getElementById('dash-summary').textContent=`Wake ${fmtWake(m.preferences.wakeHour)} · Cleanliness ${m.preferences.cleanliness}/5 · ${m.preferences.food} · Budget ${inr(m.preferences.budget)} · ${m.city}`;}
 function renderMatches(){const draw=()=>{const city=document.getElementById('f-city').value,min=+document.getElementById('f-min').value||0,sort=document.getElementById('f-sort').value;
  let r=ranked().filter(m=>(!city||m.profile.city===city)&&m.overallScore>=min);
  if(sort==='budget')r.sort((a,b)=>a.profile.preferences.budget-b.profile.preferences.budget);
  document.getElementById('match-list').innerHTML=r.length?r.map(matchCard).join(''):'<p>No matches for these filters. Try lowering the minimum score.</p>';};
  ['f-city','f-min','f-sort'].forEach(id=>document.getElementById(id).addEventListener('change',draw));draw();}
-function byId(){const id=new URLSearchParams(location.search).get('id')||'p2';return DEMO_PROFILES.find(p=>p.id===id)||DEMO_PROFILES[1];}
-function renderDetails(){const p=byId(),m=compatibility(me(),p);
+function byId(){const id=new URLSearchParams(location.search).get('id');if(!id)return DEMO_PROFILES[1];return DEMO_PROFILES.find(p=>p.id===id)||null;}
+function renderDetails(){const p=byId();if(!p)return notFound('Profile','matches.html','Back to Matches');const m=compatibility(me(),p);
  document.getElementById('d-title').textContent='You + '+p.name;
  document.getElementById('d-score').textContent=m.overallScore+'%';
  document.getElementById('d-meta').textContent=`${p.role} · ${p.city} · Budget ${inr(p.preferences.budget)}/mo · ${p.bio}`;
  document.getElementById('d-bars').innerHTML=bars(m.breakdown);
  document.getElementById('d-aligned').innerHTML=m.alignedHabits.map(a=>`<span class="pill">✓ ${a}</span>`).join('')||'—';
  document.getElementById('d-friction').innerHTML=m.frictionPoints.map(a=>`<span class="pill warn">⚠ ${a} — discuss first</span>`).join('')||'<span class="pill">No major friction</span>';
- document.getElementById('d-connect').href='connections.html?id='+p.id;}
-function renderRadar(){const p=byId(),m=compatibility(me(),p);
+ document.getElementById('d-connect').href='connections.html?id='+encodeURIComponent(p.id);const rl=document.getElementById('d-radar');if(rl)rl.href='conflict-radar.html?id='+encodeURIComponent(p.id);}
+function renderRadar(){const p=byId();if(!p)return notFound('Profile','matches.html','Back to Matches');const m=compatibility(me(),p);
  document.getElementById('r-title').textContent='Conflict Radar: You + '+p.name;
  document.getElementById('r-score').textContent=m.overallScore+'% compatible';
  const tips={Guests:'Agree guest days & timings in advance.',Sleep:'Fix quiet hours + headphone rule.',Cleanliness:'Make a weekly cleaning rota.',Noise:'Headphones after 10 PM.',Privacy:'Knock-first + personal-space rule.',Food:'Separate shelves, shared kitchen timings.',Budget:'Split rent & bills in writing.'};
@@ -92,32 +107,58 @@ function renderWhatif(){const p=DEMO_PROFILES[1];const base=me();
  const before=compatibility(base,p),after=compatibility(temp,p);
  document.getElementById('w-before').textContent=before.overallScore+'%';document.getElementById('w-after').textContent=after.overallScore+'%';
  document.getElementById('w-bars').innerHTML=bars(after.breakdown);
- document.getElementById('w-note').textContent=`Guests tolerance ${temp.preferences.guests}/5, wake ${temp.preferences.wakeHour}:00, budget ${inr(temp.preferences.budget)} → score ${before.overallScore}% → ${after.overallScore}%. Your saved profile is NOT changed.`;};
+ document.getElementById('w-note').textContent=`Guests tolerance ${temp.preferences.guests}/5, wake ${fmtWake(temp.preferences.wakeHour)}, budget ${inr(temp.preferences.budget)} → score ${before.overallScore}% → ${after.overallScore}%. Your saved profile is NOT changed.`;};
  ['w-guests','w-wake','w-budget'].forEach(id=>document.getElementById(id).addEventListener('input',draw));draw();}
 function renderRooms(){const draw=()=>{const city=document.getElementById('r-city').value,max=+document.getElementById('r-max').value||999999;
  const r=DEMO_ROOMS.filter(x=>(!city||x.city===city)&&x.rent<=max);
  document.getElementById('room-list').innerHTML=r.length?r.map(roomCard).join(''):'<p>No sample rooms in this range.</p>';};
  ['r-city','r-max'].forEach(id=>document.getElementById(id).addEventListener('change',draw));draw();}
-function renderRoomDetails(){const id=new URLSearchParams(location.search).get('id')||'r1';const r=DEMO_ROOMS.find(x=>x.id===id)||DEMO_ROOMS[0];
- document.getElementById('room-detail').innerHTML=roomCard(r)+`<div class="card"><h3>About this room</h3><p>${r.description}</p><p>Amenities: ${r.amenities}. Furnishing: ${r.furnishing}. Occupants: ${r.occupants}.</p><p class="notice">Fictional sample listing — availability is not real or verified.</p><button class="btn gold" onclick="toast('Interest sent (demo) ✓')">I'm Interested</button></div>`;}
-function renderConnections(){const p=byId();document.getElementById('c-title').textContent='Chat with '+p.name+' (demo)';
+function renderRoomDetails(){const id=new URLSearchParams(location.search).get('id');const r=id?DEMO_ROOMS.find(x=>x.id===id):DEMO_ROOMS[0];
+ if(!r)return notFound('Room','rooms.html','Back to Rooms');
+ const interested=savedSet('rs_room_interest').has(r.id);
+ document.getElementById('room-detail').innerHTML=roomCard(r)+`<div class="card"><h3>About this room</h3><p>${esc(r.description)}</p><p>Amenities: ${esc(r.amenities)}. Furnishing: ${esc(r.furnishing)}. Occupants: ${r.occupants}.</p><p class="notice">Fictional sample listing — availability is not real or verified.</p><button class="btn gold" aria-pressed="${interested}" ${interested?'disabled':''} onclick="const s=savedSet('rs_room_interest');s.add('${r.id}');localStorage.setItem('rs_room_interest',JSON.stringify([...s]));this.textContent='Interest sent (demo) ✓';this.disabled=true;this.setAttribute('aria-pressed','true');toast('Interest sent (demo) ✓')">${interested?'Interest sent (demo) ✓':"I'm Interested"}</button></div>`;}
+function renderConnections(){const p=byId();if(!p)return notFound('Profile','matches.html','Back to Matches');
+ document.getElementById('c-title').textContent='Chat with '+p.name+' (demo)';
+ const statusEl=document.getElementById('req-status'),acc=document.getElementById('req-accept'),dec=document.getElementById('req-decline');
+ const applyReq=st=>{if(!statusEl)return;statusEl.textContent=st==='accepted'?'Diya — connected ✓':st==='declined'?'Diya — declined':'Diya — pending';
+  statusEl.className='pill'+(st==='pending'?' goldp':'');acc.disabled=dec.disabled=st!=='pending';};
+ applyReq(localStorage.getItem('rs_request_diya')||'pending');
+ window.setRequest=st=>{localStorage.setItem('rs_request_diya',st);applyReq(st);toast(st==='accepted'?'Request accepted ✓':'Request declined');};
+ const addMsg=(text,me)=>{const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=text;const box=document.getElementById('c-box');box.appendChild(d);box.scrollTop=box.scrollHeight;};
  window.sendMsg=async()=>{const inp=document.getElementById('c-input');const v=inp.value.trim();if(!v)return;
- document.getElementById('c-box').innerHTML+=`<div class="msg me">${v}</div>`;inp.value='';
+ addMsg(v,true);inp.value='';
  let reply='Hi! Thanks for connecting on RoomSync. Shall we discuss guest timings and quiet hours? (demo reply)';
- try{const r=await api('/api/messages',{method:'POST',body:JSON.stringify({to:p.id,text:v})});reply=r.reply;}catch(e){}
- setTimeout(()=>{document.getElementById('c-box').innerHTML+=`<div class="msg">${reply}</div>`;},500);};}
-function renderExpenses(){let rows=[['Groceries',1200,'Aarav'],['WiFi bill',799,'Bhavya'],['Cleaning supplies',450,'Aarav']];
+ try{const r=await api('/api/messages',{method:'POST',body:JSON.stringify({to:p.id,text:v})});if(r&&r.reply)reply=r.reply;}catch(e){}
+ setTimeout(()=>addMsg(reply,false),500);};}
+function renderExpenses(){let rows;try{rows=JSON.parse(localStorage.getItem('rs_expenses'))}catch(e){}
+ if(!Array.isArray(rows)||!rows.length)rows=[['Groceries',1200,'Aarav'],['WiFi bill',799,'Bhavya'],['Cleaning supplies',450,'Aarav']];
  const draw=()=>{const total=rows.reduce((s,r)=>s+r[1],0);
- document.getElementById('e-table').innerHTML='<tr><th>Expense</th><th>Amount</th><th>Paid by</th><th>Per person (2)</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${inr(r[1])}</td><td>${r[2]}</td><td>${inr(Math.round(r[1]/2))}</td></tr>`).join('');
+ document.getElementById('e-table').innerHTML='<tr><th>Expense</th><th>Amount</th><th>Paid by</th><th>Per person (2)</th></tr>'+rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${inr(r[1])}</td><td>${esc(r[2])}</td><td>${inr(Math.round(r[1]/2))}</td></tr>`).join('');
  document.getElementById('e-total').textContent='Total '+inr(total)+' · Each share '+inr(Math.round(total/2));};
- window.addExpense=()=>{const t=document.getElementById('e-title').value,a=+document.getElementById('e-amount').value;if(!t||!a)return toast('Title + amount daalo');rows.push([t,a,'Aarav']);draw();toast('Expense added ✓');};draw();}
+ window.addExpense=()=>{const t=document.getElementById('e-title').value.trim(),a=Number(document.getElementById('e-amount').value);
+ if(!t||t.length>80)return toast('Please enter an expense title (up to 80 characters).');
+ if(!isFinite(a)||a<=0||a>1000000)return toast('Please enter an amount between ₹1 and ₹10,00,000.');
+ rows.push([t,Math.round(a*100)/100,'Aarav']);localStorage.setItem('rs_expenses',JSON.stringify(rows));
+ document.getElementById('e-title').value='';document.getElementById('e-amount').value='';draw();toast('Expense added ✓');};draw();}
 function renderProfile(){const m=me();['name','role','city','bio'].forEach(k=>{const el=document.getElementById('p-'+k);if(el)el.value=m[k]||'';});
- window.saveProfile=()=>{const p=me();['name','role','city','bio'].forEach(k=>p[k]=document.getElementById('p-'+k).value);localStorage.setItem('rs_profile',JSON.stringify(p));toast('Profile saved ✓ Matches updated.');};}
-function renderQuestionnaire(){window.savePrefs=()=>{const p=me();p.preferences={wakeHour:+document.getElementById('q-wake').value,cleanliness:+document.getElementById('q-clean').value,noise:+document.getElementById('q-noise').value,guests:+document.getElementById('q-guests').value,privacy:+document.getElementById('q-privacy').value,food:document.getElementById('q-food').value,budget:+document.getElementById('q-budget').value};
+ window.saveProfile=()=>{const name=document.getElementById('p-name').value.trim(),city=document.getElementById('p-city').value.trim();
+ if(!name||name.length>60)return toast('Please enter your name (up to 60 characters).');
+ if(!city||city.length>60)return toast('Please enter your city.');
+ const p=me();p.name=name;p.city=city;p.role=document.getElementById('p-role').value;p.bio=document.getElementById('p-bio').value.trim().slice(0,300);
+ localStorage.setItem('rs_profile',JSON.stringify(p));toast('Profile saved ✓ Matches updated.');};}
+function renderQuestionnaire(){const saved=me().preferences||{};
+ const set=(id,v)=>{const el=document.getElementById(id);if(el&&v!==undefined&&v!==null)el.value=v;};
+ set('q-wake',saved.wakeHour);set('q-clean',saved.cleanliness);set('q-noise',saved.noise);set('q-guests',saved.guests);set('q-privacy',saved.privacy);set('q-food',saved.food);set('q-budget',saved.budget);
+ window.savePrefs=()=>{const wake=Number(document.getElementById('q-wake').value),budget=Number(document.getElementById('q-budget').value);
+ if(!isFinite(wake)||wake<4||wake>16)return toast('Wake-up time must be between 4 and 16 (for example 6 or 6.5).');
+ if(!isFinite(budget)||budget<1000||budget>100000)return toast('Monthly budget must be between ₹1,000 and ₹1,00,000.');
+ const scaleVal=id=>clamp(Math.round(Number(document.getElementById(id).value)||1),1,5);
+ const foods=['vegetarian','non-vegetarian','vegan','eggetarian','any'];const food=document.getElementById('q-food').value;
+ const p=me();p.preferences={wakeHour:wake,cleanliness:scaleVal('q-clean'),noise:scaleVal('q-noise'),guests:scaleVal('q-guests'),privacy:scaleVal('q-privacy'),food:foods.includes(food)?food:'any',budget:Math.round(budget)};
  localStorage.setItem('rs_profile',JSON.stringify(p));toast('Preferences saved ✓');setTimeout(()=>location.href='matches.html',700);};}
 async function doLogin(e){e.preventDefault();const email=document.getElementById('email').value,password=document.getElementById('password').value;
  try{const r=await api('/api/auth/login',{method:'POST',body:JSON.stringify({email,password})});localStorage.setItem('rs_token',r.token);}
- catch(err){if(!(email==='demo@roomsync.app'&&password==='demo123')){toast('Galat email/password. Demo: demo@roomsync.app / demo123');return;}localStorage.setItem('rs_token','demo-static');}
+ catch(err){if(!(email==='demo@roomsync.app'&&password==='demo123')){toast('Incorrect email or password. Demo: demo@roomsync.app / demo123');return;}localStorage.setItem('rs_token','demo-static');}
  toast('Welcome to RoomSync ✓');setTimeout(()=>location.href='dashboard.html',600);}
 async function doSignup(e){e.preventDefault();const name=document.getElementById('name').value,email=document.getElementById('email').value,password=document.getElementById('password').value;
  try{const r=await api('/api/auth/register',{method:'POST',body:JSON.stringify({name,email,password,role:document.getElementById('role').value,city:'Bhopal'})});localStorage.setItem('rs_token',r.token);}
@@ -128,7 +169,7 @@ async function doSignup(e){e.preventDefault();const name=document.getElementById
 function renderAgreement(){
   const sel=document.getElementById('a-who');
   if(sel && !sel.options.length){
-    sel.innerHTML=DEMO_PROFILES.filter(p=>p.id!==me().id).map(p=>`<option value="${p.id}">${p.name} — ${compatibility(me(),p).overallScore}% match</option>`).join('');
+    sel.innerHTML=DEMO_PROFILES.filter(p=>p.id!==me().id).map(p=>`<option value="${esc(p.id)}">${esc(p.name)} — ${compatibility(me(),p).overallScore}% match</option>`).join('');
     sel.addEventListener('change',renderAgreement);
   }
   const p=DEMO_PROFILES.find(x=>x.id===(sel?sel.value:'p2'))||DEMO_PROFILES[1];
@@ -141,36 +182,40 @@ function renderAgreement(){
   document.getElementById('agreement-doc').innerHTML=`
   <article class="card agreement-doc">
     <div class="eyebrow" style="color:#D94F26">RoomSync suggested agreement</div>
-    <h2 style="margin:8px 0">${a.name} 🤝 ${p.name}</h2>
+    <h2 style="margin:8px 0">${esc(a.name)} 🤝 ${esc(p.name)}</h2>
     <p><span class="pill">Compatibility ${m.overallScore}%</span>
     ${m.alignedHabits.map(x=>`<span class="pill">✓ ${x}</span>`).join('')}
     ${m.frictionPoints.map(x=>`<span class="pill warn">⚠ Discuss: ${x}</span>`).join('')}</p>
     <div class="grid">
-      <div class="card"><h3>🌙 Quiet hours</h3><p>${quiet}. Wake times: ${A.wakeHour}:00 vs ${B.wakeHour}:00.</p></div>
+      <div class="card"><h3>🌙 Quiet hours</h3><p>${quiet}. Wake times: ${fmtWake(A.wakeHour)} vs ${fmtWake(B.wakeHour)}.</p></div>
       <div class="card"><h3>🧹 Cleaning</h3><p>${clean}.</p></div>
       <div class="card"><h3>👥 Guest policy</h3><p>${guests}.</p></div>
       <div class="card"><h3>🍽 Food & kitchen</h3><p>${food}.</p></div>
-      <div class="card"><h3>💰 Shared expenses</h3><p>Target budget ${inr(budget)}/person/month. Rent, WiFi, electricity split 50-50, settled by the 5th. Track in <a href="expenses.html">Expense Tracker</a><br><a href="agreement.html">Roommate Agreement</a><br><a href="about.html">About RoomSync</a><br><a href="settings.html">Settings</a>.</p></div>
+      <div class="card"><h3>💰 Shared expenses</h3><p>Target budget ${inr(budget)}/person/month. Rent, WiFi, electricity split 50-50, settled by the 5th. Track in the <a href="expenses.html">Expense Tracker</a>.</p></div>
       <div class="card"><h3>🔒 Privacy</h3><p>Knock-first rule, personal space respected, no entering each other's room without permission.</p></div>
     </div>
     <p class="notice" style="margin-top:18px">This is a suggested demo agreement generated from lifestyle preferences — <b>not a legal contract</b>. Discuss every point in person, meet in a public place first, and verify arrangements independently.</p>
     <p><button class="btn gold" onclick="toast('Agreement accepted (demo) ✓')">We Agree (demo)</button>
-    <a class="btn ghost" href="connections.html?id=${p.id}">Discuss with ${p.name}</a></p>
+    <a class="btn ghost" href="connections.html?id=${encodeURIComponent(p.id)}">Discuss with ${esc(p.name)}</a></p>
   </article>`;
 }
 function saveSettings(){
-  const s={name:document.getElementById('s-name').value,city:document.getElementById('s-city').value,
+  const name=document.getElementById('s-name').value.trim(),email=document.getElementById('s-email').value.trim(),city=document.getElementById('s-city').value;
+  if(!name||name.length>60)return toast('Please enter a display name (up to 60 characters).');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return toast('Please enter a valid email address.');
+  if(!['Bhopal','Indore','Pune','Delhi'].includes(city))return toast('Please choose a city from the list.');
+  const s={name,email,city,
     notify:document.getElementById('s-notify').checked,motion:document.getElementById('s-motion').checked};
   localStorage.setItem('rs_settings',JSON.stringify(s));
   const p=me(); if(s.name)p.name=s.name; p.city=s.city; localStorage.setItem('rs_profile',JSON.stringify(p));
   toast('Settings saved ✓');
 }
 function logoutDemo(){localStorage.removeItem('rs_token');toast('Logged out (demo)');setTimeout(()=>location.href='login.html',600);}
-function resetDemo(){localStorage.removeItem('rs_profile');localStorage.removeItem('rs_settings');toast('Demo data reset ✓');setTimeout(()=>location.href='dashboard.html',600);}
+function resetDemo(){['rs_profile','rs_settings','rs_saved_profiles','rs_saved_rooms','rs_room_interest','rs_request_diya','rs_expenses'].forEach(k=>localStorage.removeItem(k));toast('Demo data reset ✓');setTimeout(()=>location.href='dashboard.html',600);}
 function renderSettings(){
   try{const s=JSON.parse(localStorage.getItem('rs_settings'))||{};
     document.getElementById('s-name').value=s.name||me().name;
-    document.getElementById('s-city').value=s.city||me().city;
+    document.getElementById('s-city').value=s.city||me().city;const em=document.getElementById('s-email');if(em&&s.email)em.value=s.email;
     document.getElementById('s-notify').checked=!!s.notify;
     document.getElementById('s-motion').checked=!!s.motion;
   }catch(e){}

@@ -46,6 +46,7 @@
 
   // Hero: word reveal + staggered entrance + score card float
   document.querySelectorAll('.hero h1,.reveal-words').forEach(h=>{
+    if(h.querySelector('[id]')){gsap.from(h,{y:28,opacity:0,duration:.85,ease:'power3.out',clearProps:'opacity,transform'});return;}
     h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="word"><span>${w}</span></span>`).join(' ');
     gsap.fromTo(h.querySelectorAll('.word>span'),{yPercent:115,rotate:3},{yPercent:0,rotate:0,duration:1,stagger:.08,ease:'power4.out',delay:.15});
   });
@@ -53,20 +54,20 @@
   gsap.from('.score-card',{y:56,opacity:0,rotate:2,duration:1.1,ease:'power3.out',delay:.45,clearProps:'opacity'});
   gsap.to('.score-card',{y:-10,duration:3.2,repeat:-1,yoyo:true,ease:'sine.inOut',delay:1.8});
   // Hero parallax layers on scroll
-  gsap.to('.hero .wrap',{y:70,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+  gsap.to('.hero .wrap',{y:40,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
   gsap.to('#hero3d',{y:120,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
   document.querySelectorAll('.orb').forEach((o,i)=>gsap.to(o,{y:i%2?34:-34,x:i%2?-22:22,duration:4+i,repeat:-1,yoyo:true,ease:'sine.inOut'}));
 
   // Section headings: line-mask reveal; cards: stagger + clip reveal
   gsap.utils.toArray('section h2,section .sub,.page-head h1,.page-head p').forEach(el=>{
-    gsap.from(el,{y:42,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}});
+    gsap.from(el,{y:42,opacity:0,duration:.9,ease:'power3.out',clearProps:'opacity,transform',scrollTrigger:{trigger:el,start:'top 95%',once:true}});
   });
   gsap.utils.toArray('.grid,.stats').forEach(g=>{
     gsap.from(g.children,{y:52,opacity:0,clipPath:'inset(12% 4% 12% 4% round 20px)',duration:.85,stagger:.09,ease:'power3.out',
-      clearProps:'clipPath,transform',scrollTrigger:{trigger:g,start:'top 92%'}});
+      clearProps:'clipPath,transform,opacity',scrollTrigger:{trigger:g,start:'top 96%',once:true}});
   });
   gsap.utils.toArray('.room-img,.avatar').forEach(el=>{
-    gsap.from(el,{scale:.86,opacity:0,duration:.8,ease:'back.out(1.6)',scrollTrigger:{trigger:el,start:'top 94%'}});
+    gsap.from(el,{scale:.86,opacity:0,duration:.8,ease:'back.out(1.6)',clearProps:'opacity,transform',scrollTrigger:{trigger:el,start:'top 97%',once:true}});
   });
   // Parallax drift for room images / radar
   gsap.utils.toArray('.room-img').forEach(el=>{
