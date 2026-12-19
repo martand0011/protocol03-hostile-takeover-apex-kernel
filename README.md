@@ -4,8 +4,8 @@
 Leader: Martand Singh Baghel
 
 - **Repository:** https://github.com/martand0011/protocol03-hostile-takeover-apex-kernel
-- **Live demo:** https://martand0011.github.io/protocol03-hostile-takeover-apex-kernel/
-  *(GitHub Pages — enable in repo Settings → Pages → Deploy from branch `main`, root folder.)*
+- **Live demo:** Not deployed yet. Open `index.html` from this repository in a browser
+  to run the prototype. (A public link will be added here only after deployment.)
 
 ## What it does
 
@@ -40,11 +40,42 @@ They align on cleaning, noise, food and budget; the main friction is guest frequ
 
 ## Demo steps (2 minutes)
 
-1. Open the live link — demo Profile A is pre-filled, matches are already ranked.
+1. Open `index.html` in a browser — demo Profile A is pre-filled, matches are already ranked.
 2. Point out Profile B at 91% and click **Why this score?**
 3. Change one preference (e.g. guests → 5) and watch the ranking update live.
 4. Click **Connect** on a match and send a chat message.
 5. Filter rooms by city/budget, shortlist one, then try the expense splitter.
+
+## Demo script (say this)
+
+> "RoomMatch does not match only by rent and location. It matches by lifestyle —
+> sleep, food, cleaning, noise, guests, privacy and budget. The score is rules-based,
+> not a black box: every factor has a visible weight and the weights add up to 100.
+> Profile A and Profile B score 91% because they align on cleaning, noise, food and
+> budget; the one friction point is guest frequency, and the app shows that openly.
+> Then you can connect, explore sample rooms, shortlist, split expenses and agree
+> house rules before moving in."
+
+## Viva Q&A (short answers)
+
+- **Is this machine learning?** No. It is a rules-based weighted score. Each of the
+  7 factors scores 0 to 1 and is multiplied by its weight; weights sum to 100.
+- **Why 91% for A and B?** They match on cleaning, noise, food and budget. They lose
+  points mainly on guests (rarely vs often) and a 30-minute wake-up gap.
+- **How is sleep scored?** Closer wake-up times get more points; 6 hours apart = 0.
+- **How are 1–5 scales scored?** `1 - difference / 4`. Same value = full points.
+- **Food rule?** Same = full, veg vs non-veg = 0, "no preference" = 0.8.
+- **Backend / database?** None in this prototype. Fictional data lives in JavaScript;
+  shortlist is saved in the browser with `localStorage`. No real authentication.
+- **Is the chat real?** No, it is a front-end demo with a sample reply.
+- **Future scope?** Real accounts, verified listings, building-level rooms and
+  saved matches on a server.
+
+## Screenshots
+
+<!-- Add screenshots before final submission: home/hero, ranked matches (91%),
+     Why-this-score breakdown, rooms + shortlist. -->
+_Screenshots to be added._
 
 ## Tech
 
