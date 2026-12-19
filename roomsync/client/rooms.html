@@ -1,9 +1,18 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rooms — RoomSync</title><meta name="description" content="RoomSync: lifestyle-based roommate matching. Live Better Together.">
+<title>Rooms — RoomSync</title><meta name="description" content="RoomSync: lifestyle-based roommate matching. Find Your Vibe. Share Your Space.">
 <link rel="stylesheet" href="assets/style.css"></head>
-<body data-page="rooms"><div id="nav"></div><section><div class="wrap"><div class="eyebrow" style="color:#c9a227">Room discovery</div>
+<body data-page="rooms"><div id="nav"></div><section><div class="wrap"><div class="eyebrow" style="color:#D94F26">Room discovery</div>
 <h2>Sample Rooms</h2><p class="sub">Fictional listings only — not verified availability.</p>
 <div class="filters"><div class="field"><label>City</label><select id="r-city"><option value="">All cities</option><option>Bhopal</option><option>Indore</option><option>Pune</option><option>Delhi</option></select></div>
 <div class="field"><label>Max rent</label><select id="r-max"><option value="999999">Any</option><option value="10000">₹10,000</option><option value="13000">₹13,000</option><option value="16000">₹16,000</option></select></div></div>
-<div class="grid" id="room-list"></div></div></section><div id="foot"></div>
-<script src="assets/app.js"></script></body></html>
+<div class="grid" id="room-list"></div>
+<h2 id="map" style="margin-top:56px">Live Map — Nearby Rooms</h2>
+<p class="sub">Sample rooms and stay options around Bhopal. Fictional demo locations only.</p>
+<div class="card" style="padding:0;overflow:hidden"><iframe id="rooms-map" title="Map of sample rooms near Bhopal" loading="lazy" style="width:100%;height:460px;border:0;display:block" src="https://www.google.com/maps?q=Bhopal&z=13&output=embed"></iframe></div>
+<p><button class="btn gold" onclick="if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{document.getElementById('rooms-map').src='https://www.google.com/maps?q='+p.coords.latitude+','+p.coords.longitude+'&z=14&output=embed'},()=>toast('Location unavailable — showing Bhopal'))">Use My Location</button></p>
+</div></section><div id="foot"></div>
+<script src="assets/app.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/animations.js"></script></body></html>

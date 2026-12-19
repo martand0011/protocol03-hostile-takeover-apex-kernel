@@ -1,11 +1,15 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Expenses — RoomSync</title><meta name="description" content="RoomSync: lifestyle-based roommate matching. Live Better Together.">
+<title>Expenses — RoomSync</title><meta name="description" content="RoomSync: lifestyle-based roommate matching. Find Your Vibe. Share Your Space.">
 <link rel="stylesheet" href="assets/style.css"></head>
 <body data-page="expenses"><div id="nav"></div><section><div class="wrap"><h2>Shared Expense Tracker</h2>
 <p class="sub">Split fairly, argue never. Fictional demo data.</p>
 <div class="card"><h3 id="e-total"></h3><table id="e-table"></table></div>
 <div class="card" style="margin-top:20px"><h3>Add Expense</h3>
-<div class="field"><label>Title</label><input id="e-title" placeholder="e.g. Electricity bill"></div>
-<div class="field"><label>Amount (₹)</label><input id="e-amount" type="number" placeholder="1000"></div>
+<div class="field"><label>Title</label><input id="e-title" maxlength="80" placeholder="e.g. Electricity bill"></div>
+<div class="field"><label>Amount (₹)</label><input id="e-amount" type="number" min="1" max="1000000" step="0.01" placeholder="1000"></div>
 <button class="btn gold" onclick="addExpense()">Add &amp; Split →</button></div></div></section><div id="foot"></div>
-<script src="assets/app.js"></script></body></html>
+<script src="assets/app.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/animations.js"></script></body></html>

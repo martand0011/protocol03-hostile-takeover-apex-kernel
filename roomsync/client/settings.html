@@ -3,8 +3,8 @@
 <link rel="stylesheet" href="assets/style.css"></head>
 <body data-page="settings"><div id="nav"></div>
 <section><div class="wrap"><div class="form-card wide"><h2>Settings</h2><p class="sub">Demo settings — saved only in this browser (localStorage).</p>
-<div class="field"><label>Display name</label><input id="s-name" placeholder="Your name"></div>
-<div class="field"><label>Email (demo)</label><input id="s-email" value="demo@roomsync.app"></div>
+<div class="field"><label>Display name</label><input id="s-name" maxlength="60" placeholder="Your name"></div>
+<div class="field"><label>Email (demo)</label><input id="s-email" type="email" value="demo@roomsync.app"></div>
 <div class="field"><label>City</label><select id="s-city"><option>Bhopal</option><option>Indore</option><option>Pune</option><option>Delhi</option></select></div>
 <div class="field"><label><input type="checkbox" id="s-notify" style="width:auto"> Notify me about new matches (demo)</label></div>
 <div class="field"><label><input type="checkbox" id="s-motion" style="width:auto"> Reduce animations on this device</label></div>
@@ -17,6 +17,7 @@
 </div></div></section>
 <div id="foot"></div>
 <script src="assets/app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/animations.js"></script></body></html>

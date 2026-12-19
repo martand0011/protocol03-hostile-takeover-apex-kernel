@@ -41,7 +41,7 @@ footer{padding:50px 8vw;border-top:1px solid rgba(255,255,255,.14);display:flex;
 <div class="topbar"><a class="logo" href="#top">RoomSync Living Spaces</a><nav><a href="matches.html">Discover</a><a href="#how">How It Works</a><a href="rooms.html">Explore Rooms</a><a href="rooms.html#map">Live Map</a></nav></div>
 <div class="subnav"><a href="matches.html">matching</a><a href="rooms.html">rooms</a><a href="rooms.html#map">nearby</a></div>
 <p class="para">Find your people, not just a place. RoomSync matches roommates by <b>sleep, cleanliness, noise, food, guests, privacy and budget</b> — so the home feels right before you move in.</p>
-<button class="menuBtn" aria-label="Open menu" onclick="document.querySelector('.menuOverlay').classList.add('open')"></button>
+<button class="menuBtn" aria-label="Open menu" aria-expanded="false" onclick="document.querySelector('.menuOverlay').classList.add('open');this.setAttribute('aria-expanded','true')"></button>
 <button class="cta" aria-label="Find my match" onclick="document.getElementById('matching').scrollIntoView({behavior:'smooth'})"><span>FIND MY MATCH</span></button>
 <div class="score"><b id="scoreNum">0%</b> fictional demo compatibility</div>
 <div class="footstrip"><span>2026</span><span>CV-P03-022</span><span>Protocol 03 — Team APEX KERNEL</span></div>
@@ -81,4 +81,5 @@ else{const t=setInterval(()=>{n+=3;if(n>=91){n=91;clearInterval(t)}el.textConten
 if(window.gsap){gsap.from('.hero img.bg',{scale:1.06,duration:1.6,ease:'power3.out'});gsap.from('.topbar,.subnav,.para,.score',{y:24,stagger:.12,duration:1,delay:.3});
 if(window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);gsap.utils.toArray('section').forEach(s=>gsap.from(s,{y:60,duration:1,scrollTrigger:{trigger:s,start:'top 82%'}}))}}
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){document.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');o.disconnect()}}).observe(document.getElementById('bars'))}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('.menuOverlay').classList.remove('open');document.querySelector('.menuBtn').setAttribute('aria-expanded','false');}});
 </script></body></html>

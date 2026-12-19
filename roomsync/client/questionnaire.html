@@ -1,16 +1,20 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lifestyle Questionnaire — RoomSync</title><meta name="description" content="RoomSync: lifestyle-based roommate matching. Live Better Together.">
+<title>Lifestyle Questionnaire — RoomSync</title><meta name="description" content="RoomSync: lifestyle-based roommate matching. Find Your Vibe. Share Your Space.">
 <link rel="stylesheet" href="assets/style.css"></head>
 <body data-page="questionnaire"><div id="nav"></div><div class="wrap"><div class="form-card wide">
-<div class="eyebrow" style="color:#c9a227">Step 2 of 2 · Lifestyle</div><h2>Your Lifestyle Preferences</h2>
+<div class="eyebrow" style="color:#D94F26">Step 2 of 2 · Lifestyle</div><h2>Your Lifestyle Preferences</h2>
 <p class="sub">These answers power the matching engine. Edit anytime — matches re-rank instantly.</p>
 <div class="bar"><i style="width:85%"></i></div>
-<div class="field"><label>Wake-up time (hour, 5 = early bird, 15 = night shift)</label><input id="q-wake" type="number" min="4" max="16" value="6"></div>
+<div class="field"><label>Wake-up time (hour, 5 = early bird, 15 = night shift)</label><input id="q-wake" type="number" min="4" max="16" step="0.5" value="6" required></div>
 <div class="field"><label>Cleanliness (1 relaxed – 5 very clean)</label><input id="q-clean" type="range" min="1" max="5" value="5"></div>
 <div class="field"><label>Noise tolerance (1 very quiet – 5 music-friendly)</label><input id="q-noise" type="range" min="1" max="5" value="1"></div>
 <div class="field"><label>Guest frequency (1 rarely – 5 frequently)</label><input id="q-guests" type="range" min="1" max="5" value="1"></div>
 <div class="field"><label>Privacy (1 social – 5 high privacy)</label><input id="q-privacy" type="range" min="1" max="5" value="3"></div>
 <div class="field"><label>Food preference</label><select id="q-food"><option value="vegetarian">Vegetarian</option><option value="non-vegetarian">Non-vegetarian</option><option value="vegan">Vegan</option><option value="eggetarian">Eggetarian</option><option value="any">No preference</option></select></div>
-<div class="field"><label>Monthly budget (₹)</label><input id="q-budget" type="number" value="12000" step="500"></div>
+<div class="field"><label>Monthly budget (₹)</label><input id="q-budget" type="number" min="1000" max="100000" value="12000" step="500" required></div>
 <button class="btn gold" onclick="savePrefs()">Save &amp; See Matches →</button></div></div><div id="foot"></div>
-<script src="assets/app.js"></script></body></html>
+<script src="assets/app.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/animations.js"></script></body></html>
