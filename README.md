@@ -1,4 +1,4 @@
-# RoomMatch — Lifestyle-Based Roommate Matching
+# RoomSync — Lifestyle-Based Roommate Matching
 
 **Protocol-03 Round 2 “Hostile Takeover” · Challenge CV-P03-022 · Team APEX KERNEL**
 Leader: Martand Singh Baghel
@@ -9,7 +9,7 @@ Leader: Martand Singh Baghel
 
 ## What it does
 
-RoomMatch matches roommates by **lifestyle**, not just budget. Workflow:
+RoomSync matches roommates by **lifestyle**, not just budget. Workflow:
 **Join → Profile → Preferences → Matches → Connect → Explore Rooms**
 
 1. **Profile** — name/alias, student or working professional, city, optional photo URL.
@@ -50,7 +50,7 @@ They align on cleaning, noise, food and budget; the main friction is guest frequ
 
 ## Demo script (say this)
 
-> "RoomMatch does not match only by rent and location. It matches by lifestyle —
+> "RoomSync does not match only by rent and location. It matches by lifestyle —
 > sleep, food, cleaning, noise, guests, privacy and budget. The score is rules-based,
 > not a black box: every factor has a visible weight and the weights add up to 100.
 > Profile A and Profile B score 91% because they align on cleaning, noise, food and
