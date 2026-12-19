@@ -1,0 +1,11 @@
+const assert=require('assert');
+const {calculateCompatibility,rankMatches,WEIGHTS}=require('./server/matching');
+const {profiles,rooms}=require('./server/seed');
+assert.strictEqual(Object.values(WEIGHTS).reduce((a,b)=>a+b,0),100);
+assert.strictEqual(profiles.length,10); assert.strictEqual(rooms.length,8);
+const top=rankMatches(profiles[0],profiles)[0];
+console.log('Top match:',top.profile.name,top.overallScore,top.breakdown);
+assert.strictEqual(top.profile.id,'p2'); assert.strictEqual(top.overallScore,91);
+const low=calculateCompatibility(profiles[0],profiles[2]); assert.ok(low.overallScore<top.overallScore);
+console.log('Low match Kabir:',low.overallScore,'friction:',low.frictionPoints.join(','));
+console.log('All matching tests passed');
