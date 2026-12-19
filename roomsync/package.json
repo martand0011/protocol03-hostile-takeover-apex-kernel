@@ -1,0 +1,17 @@
+{
+  "name": "roomsync",
+  "version": "1.0.0",
+  "description": "RoomSync lifestyle roommate matching - Protocol-03 CV-P03-022",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}
