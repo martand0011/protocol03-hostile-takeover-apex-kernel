@@ -1,4 +1,4 @@
-# RoomSync — Live Better Together
+# RoomSync — Find Your Vibe. Share Your Space.
 **Protocol-03 Hostile Takeover · Challenge CV-P03-022 · Team APEX KERNEL** (note: prompt spelling "Apex Kernal" corrected to registered team name)
 Leader: Martand Singh Baghel
 
@@ -45,3 +45,8 @@ room discovery (8 fictional rooms), saved profiles, expense splitter. 10 fiction
 
 ## Deployment (prepared, not done)
 Frontend/backend can deploy to Render/Vercel with PORT/JWT_SECRET env vars. Do not claim live until tested.
+
+## Motion + new pages (upgrade)
+- GSAP 3.12 + ScrollTrigger via CDN (`client/assets/animations.js`): hero word reveal, scroll reveal, card stagger, score count-up (real algorithm value), animated bars, magnetic buttons, page fade, subtle parallax/floating orbs, `prefers-reduced-motion` respected, graceful offline fallback.
+- New pages: `about.html`, `settings.html` (demo, localStorage), `agreement.html` (roommate agreement generator from both preference sets — suggested agreement, not a legal contract, print/PDF button).
+- Tagline: **Find Your Vibe. Share Your Space.**
