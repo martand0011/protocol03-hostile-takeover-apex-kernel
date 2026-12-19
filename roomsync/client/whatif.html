@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What-If Simulator — RoomSync</title><meta name="description" content="RoomSync: lifestyle-based roommate matching. Live Better Together.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body data-page="whatif"><div id="nav"></div><section><div class="wrap">
+<div class="eyebrow" style="color:#c9a227">Unique feature</div><h2>What-If Simulator</h2>
+<p class="sub">Try changing your preferences against Bhavya. Your saved profile is never overwritten.</p>
+<div class="grid"><div class="card"><h3>Adjust (temporary)</h3>
+<div class="field"><label>Guest tolerance (1–5)</label><input id="w-guests" type="range" min="1" max="5" value="1"></div>
+<div class="field"><label>Wake-up hour</label><input id="w-wake" type="range" min="4" max="14" value="6"></div>
+<div class="field"><label>Budget (₹)</label><input id="w-budget" type="range" min="6000" max="20000" step="500" value="12000"></div>
+<button class="btn ghost" onclick="location.reload()">↺ Reset</button></div>
+<div class="card" style="text-align:center"><h3>Score Change</h3>
+<div style="font-size:30px"><span id="w-before">91%</span> → <b class="score-big" style="font-size:54px" id="w-after">91%</b></div>
+<p id="w-note"></p><div id="w-bars" style="text-align:left"></div></div></div></div></section><div id="foot"></div>
+<script src="assets/app.js"></script></body></html>

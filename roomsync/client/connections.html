@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connections — RoomSync</title><meta name="description" content="RoomSync: lifestyle-based roommate matching. Live Better Together.">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body data-page="connections"><div id="nav"></div><section><div class="wrap"><h2>Connections</h2>
+<p class="sub">Interest requests and demo chat with fictional users.</p>
+<div class="grid"><div class="card"><h3>Requests</h3>
+<p><span class="pill">Bhavya — connected ✓</span></p><p><span class="pill goldp">Diya — pending</span>
+<button class="btn small" onclick="toast('Request accepted ✓')">Accept</button>
+<button class="btn small ghost" onclick="toast('Request declined')">Decline</button></p></div>
+<div class="card"><h3 id="c-title">Chat (demo)</h3><div class="chat-box" id="c-box">
+<div class="msg">Hi! I saw we match 91%. I wake at 6:30 and keep the kitchen clean.</div>
+<div class="msg me">Perfect. One thing — how often do guests come over?</div></div>
+<div style="display:flex;gap:10px;margin-top:14px"><input id="c-input" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendMsg()">
+<button class="btn gold" onclick="sendMsg()">Send</button></div></div></div></div></section><div id="foot"></div>
+<script src="assets/app.js"></script></body></html>
