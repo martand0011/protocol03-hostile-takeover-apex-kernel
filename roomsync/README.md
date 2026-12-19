@@ -14,7 +14,7 @@ npm test         # matching engine tests
 Demo login: `demo@roomsync.app` / `demo123` (demo auth only, not identity verification)
 
 ## Architecture (honest)
-- Frontend: single-page HTML/CSS/vanilla JS in `client/index.html` (chosen over React/Vite for 6-hour defendability; same user journey). Works as preview if opened as file, full API when served by backend.
+- Frontend: **multi-page** premium dark-theme HTML/CSS/vanilla JS in `client/` — index, login, signup, dashboard, profile, questionnaire, matches, match-details, conflict-radar, whatif, rooms, room-details, connections, expenses + shared `assets/style.css` / `assets/app.js` (chosen over React/Vite for 6-hour defendability; same user journey). API-first with demo-data fallback, so pages also work on static hosting (GitHub Pages).
 - Backend: Node + Express REST API in `server/server.js`.
 - Database: persistent JSON file fallback `server/data/db.json` (auto-seeded). MongoDB Atlas is future scope via `MONGO_URI` in `.env.example` — not claimed as connected.
 - Auth: scrypt password hashing + HMAC-signed token (JWT-ready shape), demo only.
